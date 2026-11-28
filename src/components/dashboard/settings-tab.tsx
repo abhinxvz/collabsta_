@@ -73,7 +73,7 @@ export function SettingsTab({ profile, onUpdate }: SettingsTabProps) {
       <Card className="bg-zinc-900/50 border-zinc-800">
         <CardHeader><CardTitle className="text-white">Profile Settings</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300">Name</Label>
               <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-zinc-800/50 border-zinc-700 text-white" />
@@ -87,7 +87,7 @@ export function SettingsTab({ profile, onUpdate }: SettingsTabProps) {
             <Label className="text-zinc-300">Bio</Label>
             <Textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} placeholder="Tell brands about yourself..." className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300">City</Label>
               <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="bg-zinc-800/50 border-zinc-700 text-white" />
@@ -103,7 +103,7 @@ export function SettingsTab({ profile, onUpdate }: SettingsTabProps) {
       <Card className="bg-zinc-900/50 border-zinc-800">
         <CardHeader><CardTitle className="text-white">Social Links</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300 flex items-center gap-2"><Instagram className="h-4 w-4" /> Instagram</Label>
               <Input value={form.instagram} onChange={(e) => setForm({ ...form, instagram: e.target.value })} placeholder="@username" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
@@ -113,7 +113,7 @@ export function SettingsTab({ profile, onUpdate }: SettingsTabProps) {
               <Input value={form.youtube} onChange={(e) => setForm({ ...form, youtube: e.target.value })} placeholder="Channel URL" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300 flex items-center gap-2"><Linkedin className="h-4 w-4" /> LinkedIn</Label>
               <Input value={form.linkedin} onChange={(e) => setForm({ ...form, linkedin: e.target.value })} placeholder="Profile URL" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
@@ -136,7 +136,7 @@ export function SettingsTab({ profile, onUpdate }: SettingsTabProps) {
         </CardContent>
       </Card>
 
-      <Button onClick={handleSave} disabled={loading} className="bg-purple-600 hover:bg-purple-500">
+      <Button onClick={handleSave} disabled={loading} className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500">
         {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
         {loading ? 'Saving...' : 'Save Changes'}
       </Button>

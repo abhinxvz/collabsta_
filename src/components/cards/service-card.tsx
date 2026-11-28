@@ -97,8 +97,8 @@ export function ServiceCard({ service, creatorId, showBuyButton = true }: Servic
             <div className="flex items-center gap-1.5"><RefreshCw className="h-4 w-4 text-violet-400" />{service.revisions} revisions</div>
           </div>
         </CardContent>
-        <CardFooter className="flex justify-between items-center pt-3 border-t border-white/8">
-          <span className="text-2xl font-bold text-violet-300">₹{service.price.toLocaleString()}</span>
+        <CardFooter className="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-white/8">
+          <span className="text-xl sm:text-2xl font-bold text-violet-300">₹{service.price.toLocaleString()}</span>
           {showBuyButton && (
             <Button onClick={handleBuy} className="rounded-full bg-gradient-to-b from-violet-500 to-violet-700 hover:brightness-110 text-white px-5">
               Buy Now

@@ -60,7 +60,7 @@ export function BrandSettingsTab() {
       <Card className="bg-zinc-900/50 border-zinc-800">
         <CardHeader><CardTitle className="text-white">Brand Settings</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300">Your Name</Label>
               <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-zinc-800/50 border-zinc-700 text-white" />
@@ -74,7 +74,7 @@ export function BrandSettingsTab() {
             <Label className="text-zinc-300">Brand Description</Label>
             <Textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} placeholder="Tell creators about your brand..." className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-zinc-300 flex items-center gap-2"><Globe className="h-4 w-4" /> Brand Website</Label>
               <Input value={form.brand_website} onChange={(e) => setForm({ ...form, brand_website: e.target.value })} placeholder="https://..." className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
@@ -91,7 +91,7 @@ export function BrandSettingsTab() {
         </CardContent>
       </Card>
 
-      <Button onClick={handleSave} disabled={loading} className="bg-purple-600 hover:bg-purple-500">
+      <Button onClick={handleSave} disabled={loading} className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500">
         {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
         {loading ? 'Saving...' : 'Save Changes'}
       </Button>

@@ -103,11 +103,11 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Orders</h1>
-          <p className="text-zinc-400">Manage your client orders</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Orders</h1>
+          <p className="text-sm sm:text-base text-zinc-400">Manage your client orders</p>
         </div>
 
         <div className="space-y-4">
@@ -119,12 +119,12 @@ export default function OrdersPage() {
             orders.map((order) => (
               <div
                 key={order.id}
-                className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all"
+                className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all"
               >
-                <div className="flex justify-between items-start mb-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-xl font-bold text-white">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                      <h3 className="text-lg sm:text-xl font-bold text-white truncate">
                         {order.services?.title || 'Service'}
                       </h3>
                       <Badge className={getStatusBadge(order.status)}>
@@ -134,17 +134,16 @@ export default function OrdersPage() {
                         </span>
                       </Badge>
                     </div>
-                    <p className="text-zinc-400 mb-2">
+                    <p className="text-sm text-zinc-400 mb-1.5">
                       Client: {order.profiles?.name || 'Unknown'}
                     </p>
-                    <p className="text-sm text-zinc-500">
-                      Order ID: {order.id.slice(0, 8)}... • 
-                      {new Date(order.created_at).toLocaleDateString()}
+                    <p className="text-xs sm:text-sm text-zinc-500">
+                      Order ID: {order.id.slice(0, 8)}... • {new Date(order.created_at).toLocaleDateString()}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-2xl font-bold text-white">₹{order.amount}</p>
-                    <p className="text-sm text-zinc-500">
+                  <div className="sm:text-right flex sm:block items-baseline justify-between pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-800">
+                    <p className="text-xl sm:text-2xl font-bold text-white">₹{order.amount}</p>
+                    <p className="text-xs sm:text-sm text-zinc-500">
                       {order.services?.delivery_days || 0} days delivery
                     </p>
                   </div>

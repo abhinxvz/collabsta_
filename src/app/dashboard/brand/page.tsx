@@ -86,12 +86,12 @@ export default function BrandDashboard() {
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-1">Welcome back!</h1>
             <p className="text-sm text-zinc-400">Manage your influencer campaigns and creator bookings</p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2.5 w-full sm:w-auto">
             <AIMatch />
-            <Link href="/explore">
+            <Link href="/explore" className="flex-1 sm:flex-initial">
               <Button
                 variant="outline"
-                className="rounded-full border-white/12 bg-[#0e0b18] text-zinc-200 hover:bg-violet-500/15 hover:border-violet-400/40"
+                className="w-full sm:w-auto rounded-full border-white/12 bg-[#0e0b18] text-zinc-200 hover:bg-violet-500/15 hover:border-violet-400/40"
               >
                 <Users className="mr-2 h-4 w-4 text-violet-400" /> Browse All
               </Button>
@@ -216,25 +216,25 @@ export default function BrandDashboard() {
           <TabsList className="w-full sm:w-auto justify-start overflow-x-auto no-scrollbar bg-[#0e0b18] border border-white/10 rounded-xl p-1">
             <TabsTrigger
               value="explore"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Explore Creators
             </TabsTrigger>
             <TabsTrigger
               value="orders"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               My Orders
             </TabsTrigger>
             <TabsTrigger
               value="saved"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Saved Creators
             </TabsTrigger>
             <TabsTrigger
               value="settings"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Settings
             </TabsTrigger>

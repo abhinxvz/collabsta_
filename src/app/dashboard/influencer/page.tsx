@@ -88,10 +88,10 @@ export default function InfluencerDashboard() {
             <p className="text-sm text-zinc-400">Here&apos;s what&apos;s happening with your storefront</p>
           </div>
           {profile?.username && (
-            <Link href={`/${profile.username}`} target="_blank" className="self-start">
+            <Link href={`/${profile.username}`} target="_blank" className="w-full sm:w-auto self-start">
               <Button
                 variant="outline"
-                className="rounded-full border-white/12 bg-[#0e0b18] text-zinc-200 hover:bg-violet-500/15 hover:border-violet-400/40"
+                className="w-full sm:w-auto rounded-full border-white/12 bg-[#0e0b18] text-zinc-200 hover:bg-violet-500/15 hover:border-violet-400/40"
               >
                 View Public Storefront <ExternalLink className="ml-2 h-4 w-4 text-violet-400" />
               </Button>
@@ -216,25 +216,25 @@ export default function InfluencerDashboard() {
           <TabsList className="w-full sm:w-auto justify-start overflow-x-auto no-scrollbar bg-[#0e0b18] border border-white/10 rounded-xl p-1">
             <TabsTrigger
               value="services"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Services
             </TabsTrigger>
             <TabsTrigger
               value="portfolio"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Portfolio
             </TabsTrigger>
             <TabsTrigger
               value="orders"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               All Orders
             </TabsTrigger>
             <TabsTrigger
               value="settings"
-              className="rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
+              className="flex-none sm:flex-1 shrink-0 rounded-lg px-3 data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200"
             >
               Settings
             </TabsTrigger>

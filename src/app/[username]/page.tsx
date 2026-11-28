@@ -142,36 +142,36 @@ export default function CreatorStorePage() {
   const details = creator.influencer_details
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-[calc(100dvh-4.5rem)] bg-[#06050b] pb-16">
       {/* Header */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/30 via-transparent to-transparent" />
-        <div className="max-w-4xl mx-auto px-4 py-16 relative">
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <Avatar className="h-32 w-32 border-4 border-purple-500/30 glow-purple">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.22)_0%,transparent_70%)]" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 relative">
+          <div className="flex flex-col md:flex-row items-center gap-5 sm:gap-6">
+            <Avatar className="h-24 w-24 sm:h-32 sm:w-32 border-4 border-violet-500/30 glow-purple shrink-0">
               <AvatarImage src={creator.avatar_url || ''} />
-              <AvatarFallback className="bg-purple-500/20 text-purple-300 text-4xl">
+              <AvatarFallback className="bg-violet-500/20 text-violet-300 text-3xl sm:text-4xl">
                 {creator.name?.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
-            <div className="text-center md:text-left flex-1">
+            <div className="text-center md:text-left flex-1 min-w-0">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
-                <h1 className="text-3xl font-bold text-white">{creator.name}</h1>
-                {details?.verified && <CheckCircle className="h-6 w-6 text-purple-400 fill-purple-400/20" />}
+                <h1 className="text-2xl sm:text-3xl font-bold text-white truncate">{creator.name}</h1>
+                {details?.verified && <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6 text-violet-400 fill-violet-400/20 shrink-0" />}
               </div>
-              <p className="text-zinc-500 mb-2">@{creator.username}</p>
-              {details?.niche && <Badge className="bg-purple-500/20 text-purple-300 border-0">{details.niche}</Badge>}
-              {creator.bio && <p className="mt-4 text-zinc-400 max-w-xl">{creator.bio}</p>}
+              <p className="text-sm text-zinc-400 mb-2">@{creator.username}</p>
+              {details?.niche && <Badge className="rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/25">{details.niche}</Badge>}
+              {creator.bio && <p className="mt-3 sm:mt-4 text-sm sm:text-base text-zinc-300 max-w-xl mx-auto md:mx-0">{creator.bio}</p>}
               
-              <div className="flex items-center justify-center md:justify-start gap-4 mt-4 text-sm">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 mt-4 text-xs sm:text-sm">
                 {(creator.city || creator.country) && (
-                  <span className="flex items-center gap-1 text-zinc-500">
-                    <MapPin className="h-4 w-4" />
+                  <span className="flex items-center gap-1 text-zinc-400">
+                    <MapPin className="h-4 w-4 text-violet-400" />
                     {[creator.city, creator.country].filter(Boolean).join(', ')}
                   </span>
                 )}
                 {details?.rating_avg && (
-                  <span className="flex items-center gap-1 text-yellow-500">
+                  <span className="flex items-center gap-1 text-amber-400">
                     <Star className="h-4 w-4 fill-current" />
                     {details.rating_avg.toFixed(1)} ({details.rating_count} reviews)
                   </span>
@@ -179,33 +179,33 @@ export default function CreatorStorePage() {
               </div>
 
               {/* Social Links */}
-              <div className="flex items-center justify-center md:justify-start gap-3 mt-4">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3 mt-4">
                 {details?.instagram && (
-                  <a href={`https://instagram.com/${details.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-800 rounded-lg hover:bg-purple-500/20 transition-colors">
-                    <Instagram className="h-5 w-5 text-zinc-400" />
+                  <a href={`https://instagram.com/${details.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 bg-white/[0.04] border border-white/10 rounded-xl hover:bg-violet-500/20 transition-colors">
+                    <Instagram className="h-4 w-4 sm:h-5 sm:w-5 text-zinc-300" />
                   </a>
                 )}
                 {details?.youtube && (
-                  <a href={details.youtube} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-800 rounded-lg hover:bg-purple-500/20 transition-colors">
-                    <Youtube className="h-5 w-5 text-zinc-400" />
+                  <a href={details.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="p-2.5 bg-white/[0.04] border border-white/10 rounded-xl hover:bg-violet-500/20 transition-colors">
+                    <Youtube className="h-4 w-4 sm:h-5 sm:w-5 text-zinc-300" />
                   </a>
                 )}
                 {details?.linkedin && (
-                  <a href={details.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-800 rounded-lg hover:bg-purple-500/20 transition-colors">
-                    <Linkedin className="h-5 w-5 text-zinc-400" />
+                  <a href={details.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2.5 bg-white/[0.04] border border-white/10 rounded-xl hover:bg-violet-500/20 transition-colors">
+                    <Linkedin className="h-4 w-4 sm:h-5 sm:w-5 text-zinc-300" />
                   </a>
                 )}
                 {details?.website && (
-                  <a href={details.website} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-800 rounded-lg hover:bg-purple-500/20 transition-colors">
-                    <Globe className="h-5 w-5 text-zinc-400" />
+                  <a href={details.website} target="_blank" rel="noopener noreferrer" aria-label="Website" className="p-2.5 bg-white/[0.04] border border-white/10 rounded-xl hover:bg-violet-500/20 transition-colors">
+                    <Globe className="h-4 w-4 sm:h-5 sm:w-5 text-zinc-300" />
                   </a>
                 )}
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex w-full md:w-auto gap-2.5 pt-2 md:pt-0">
               <Button 
                 onClick={handleMessage} 
-                className="bg-purple-600 hover:bg-purple-500"
+                className="flex-1 md:flex-initial rounded-full bg-gradient-to-b from-violet-500 to-violet-700 hover:brightness-110 text-white h-10 px-5"
                 disabled={startingChat}
               >
                 {startingChat ? (
@@ -215,7 +215,7 @@ export default function CreatorStorePage() {
                 )}
                 Message
               </Button>
-              <Button onClick={toggleSave} variant="outline" className={isSaved ? "bg-purple-500/20 border-purple-500/50 text-purple-300" : "border-zinc-700 text-zinc-300 hover:bg-zinc-800"}>
+              <Button onClick={toggleSave} variant="outline" className={`flex-1 md:flex-initial rounded-full h-10 px-5 ${isSaved ? "bg-violet-500/20 border-violet-500/50 text-violet-200" : "border-white/15 bg-[#0e0b18] text-zinc-300 hover:bg-white/10"}`}>
                 <Heart className={`h-4 w-4 mr-2 ${isSaved ? 'fill-current' : ''}`} />
                 {isSaved ? 'Saved' : 'Save'}
               </Button>
@@ -225,12 +225,12 @@ export default function CreatorStorePage() {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <Tabs defaultValue="services">
-          <TabsList className="bg-zinc-900 border border-zinc-800 mb-6">
-            <TabsTrigger value="services" className="data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-300">Services ({services.length})</TabsTrigger>
-            <TabsTrigger value="portfolio" className="data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-300">Portfolio ({portfolio.length})</TabsTrigger>
-            <TabsTrigger value="testimonials" className="data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-300">Reviews</TabsTrigger>
+          <TabsList className="w-full sm:w-auto justify-start overflow-x-auto no-scrollbar bg-[#0e0b18] border border-white/10 rounded-xl p-1 mb-6">
+            <TabsTrigger value="services" className="shrink-0 rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200">Services ({services.length})</TabsTrigger>
+            <TabsTrigger value="portfolio" className="shrink-0 rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200">Portfolio ({portfolio.length})</TabsTrigger>
+            <TabsTrigger value="testimonials" className="shrink-0 rounded-lg data-[state=active]:bg-violet-600/25 data-[state=active]:text-violet-200">Reviews</TabsTrigger>
           </TabsList>
 
           <TabsContent value="services">
@@ -247,18 +247,18 @@ export default function CreatorStorePage() {
             {portfolio.length === 0 ? (
               <p className="text-center text-zinc-500 py-12">No portfolio items yet.</p>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                 {portfolio.map(item => (
                   <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className="group">
-                    <Card className="overflow-hidden bg-zinc-900/50 border-zinc-800 hover:border-purple-500/50 transition-all">
+                    <Card className="bento-card overflow-hidden rounded-2xl transition-all">
                       {item.type === 'image' ? (
-                        <img src={item.url} alt={item.title || ''} className="w-full h-48 object-cover" />
+                        <img src={item.url} alt={item.title || ''} className="w-full h-36 sm:h-48 object-cover" />
                       ) : (
-                        <div className="w-full h-48 bg-zinc-800 flex items-center justify-center text-zinc-500">
+                        <div className="w-full h-36 sm:h-48 bg-[#12101d] flex items-center justify-center text-zinc-500">
                           {item.type === 'video' ? 'Video' : 'Link'}
                         </div>
                       )}
-                      {item.title && <CardContent className="p-3"><p className="text-sm text-zinc-300 truncate">{item.title}</p></CardContent>}
+                      {item.title && <CardContent className="p-2.5 sm:p-3"><p className="text-xs sm:text-sm text-zinc-300 truncate">{item.title}</p></CardContent>}
                     </Card>
                   </a>
                 ))}

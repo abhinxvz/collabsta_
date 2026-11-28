@@ -135,16 +135,16 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Portfolio</h1>
-            <p className="text-zinc-400">Showcase your best work</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Portfolio</h1>
+            <p className="text-sm sm:text-base text-zinc-400">Showcase your best work</p>
           </div>
           <Button
             onClick={() => setShowForm(true)}
-            className="bg-purple-600 hover:bg-purple-500"
+            className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500"
           >
             <Plus className="h-5 w-5 mr-2" weight="bold" />
             Add Item
@@ -152,7 +152,7 @@ export default function PortfolioPage() {
         </div>
 
         {showForm && (
-          <div className="mb-8 p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+          <div className="mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
             <h2 className="text-xl font-bold text-white mb-4">New Portfolio Item</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -232,7 +232,8 @@ export default function PortfolioPage() {
                   size="sm"
                   variant="outline"
                   onClick={() => handleDelete(item.id, item.url)}
-                  className="absolute top-2 right-2 border-red-900 text-red-400 hover:bg-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity"
+                  aria-label="Delete portfolio item"
+                  className="absolute top-2 right-2 border-red-900 bg-black/70 text-red-400 hover:bg-red-900/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                 >
                   <Trash className="h-4 w-4" weight="bold" />
                 </Button>

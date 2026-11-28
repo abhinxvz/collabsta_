@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Avatar } from '@/components/ui/avatar'
-import { CircleNotch, PaperPlaneRight, User } from '@phosphor-icons/react'
+import { CircleNotch, PaperPlaneRight, User, ArrowLeft } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 
 interface Conversation {
@@ -184,20 +184,24 @@ export default function MessagesPage() {
   }
 
   return (
-    <div className="min-h-screen p-4">
+    <div className="min-h-[calc(100dvh-4.5rem)] bg-[#06050b] p-3 sm:p-6">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white mb-2">Messages</h1>
-          <p className="text-zinc-400">Chat with brands and creators</p>
+        <div className={`mb-4 sm:mb-6 ${selectedConversation ? 'hidden md:block' : 'block'}`}>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">Messages</h1>
+          <p className="text-sm text-zinc-400">Chat with brands and creators</p>
         </div>
 
-        <div className="grid grid-cols-12 gap-4 h-[calc(100vh-200px)]">
+        <div className="grid grid-cols-12 gap-4 h-[calc(100dvh-9rem)] sm:h-[calc(100dvh-11.5rem)] min-h-[420px]">
           {/* Conversations List */}
-          <div className="col-span-12 md:col-span-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 overflow-hidden">
-            <div className="p-4 border-b border-zinc-800">
+          <div
+            className={`col-span-12 md:col-span-4 bento-card rounded-2xl overflow-hidden flex flex-col ${
+              selectedConversation ? 'hidden md:flex' : 'flex'
+            }`}
+          >
+            <div className="p-4 border-b border-white/10 shrink-0">
               <h2 className="font-bold text-white">Conversations</h2>
             </div>
-            <div className="overflow-y-auto h-full">
+            <div className="overflow-y-auto flex-1">
               {conversations.length === 0 ? (
                 <div className="p-8 text-center text-zinc-500">
                   No conversations yet
@@ -206,21 +210,22 @@ export default function MessagesPage() {
                 conversations.map((conv) => (
                   <button
                     key={conv.id}
+                    type="button"
                     onClick={() => setSelectedConversation(conv.id)}
-                    className={`w-full p-4 flex items-center gap-3 hover:bg-zinc-800/50 transition-colors border-b border-zinc-800/50 ${
-                      selectedConversation === conv.id ? 'bg-zinc-800/50' : ''
+                    className={`w-full p-3.5 sm:p-4 flex items-center gap-3 hover:bg-white/[0.04] transition-colors border-b border-white/[0.06] ${
+                      selectedConversation === conv.id ? 'bg-violet-500/15' : ''
                     }`}
                   >
-                    <Avatar className="h-12 w-12 bg-purple-600 flex items-center justify-center">
+                    <Avatar className="h-11 w-11 sm:h-12 sm:w-12 bg-violet-600 flex items-center justify-center shrink-0">
                       {conv.other_user.avatar_url ? (
                         <img src={conv.other_user.avatar_url} alt={conv.other_user.name} className="h-full w-full object-cover" />
                       ) : (
-                        <User className="h-6 w-6 text-white" weight="bold" />
+                        <User className="h-5 w-5 text-white" weight="bold" />
                       )}
                     </Avatar>
-                    <div className="flex-1 text-left">
-                      <p className="font-semibold text-white">{conv.other_user.name}</p>
-                      <p className="text-sm text-zinc-400">@{conv.other_user.username}</p>
+                    <div className="flex-1 min-w-0 text-left">
+                      <p className="font-semibold text-white truncate">{conv.other_user.name}</p>
+                      <p className="text-xs sm:text-sm text-zinc-400 truncate">@{conv.other_user.username}</p>
                     </div>
                   </button>
                 ))
@@ -229,13 +234,25 @@ export default function MessagesPage() {
           </div>
 
           {/* Messages Area */}
-          <div className="col-span-12 md:col-span-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 flex flex-col">
+          <div
+            className={`col-span-12 md:col-span-8 bento-card rounded-2xl flex flex-col overflow-hidden ${
+              selectedConversation ? 'flex' : 'hidden md:flex'
+            }`}
+          >
             {selectedConversation ? (
               <>
                 {/* Messages Header */}
-                <div className="p-4 border-b border-zinc-800">
+                <div className="p-3.5 sm:p-4 border-b border-white/10 shrink-0">
                   <div className="flex items-center gap-3">
-                    <Avatar className="h-10 w-10 bg-purple-600 flex items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedConversation(null)}
+                      aria-label="Back to conversations"
+                      className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 shrink-0"
+                    >
+                      <ArrowLeft className="h-4 w-4" weight="bold" />
+                    </button>
+                    <Avatar className="h-10 w-10 bg-violet-600 flex items-center justify-center shrink-0">
                       {conversations.find(c => c.id === selectedConversation)?.other_user.avatar_url ? (
                         <img 
                           src={conversations.find(c => c.id === selectedConversation)?.other_user.avatar_url!} 
@@ -246,11 +263,11 @@ export default function MessagesPage() {
                         <User className="h-5 w-5 text-white" weight="bold" />
                       )}
                     </Avatar>
-                    <div>
-                      <p className="font-semibold text-white">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-white truncate">
                         {conversations.find(c => c.id === selectedConversation)?.other_user.name}
                       </p>
-                      <p className="text-sm text-zinc-400">
+                      <p className="text-xs sm:text-sm text-zinc-400 truncate">
                         @{conversations.find(c => c.id === selectedConversation)?.other_user.username}
                       </p>
                     </div>
@@ -258,21 +275,21 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Messages List */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3 sm:space-y-4">
                   {messages.map((msg) => (
                     <div
                       key={msg.id}
                       className={`flex ${msg.sender_id === currentUserId ? 'justify-end' : 'justify-start'}`}
                     >
                       <div
-                        className={`max-w-[70%] rounded-2xl px-4 py-2 ${
+                        className={`max-w-[84%] sm:max-w-[70%] rounded-2xl px-3.5 py-2 sm:px-4 text-sm ${
                           msg.sender_id === currentUserId
-                            ? 'bg-purple-600 text-white'
-                            : 'bg-zinc-800 text-zinc-100'
+                            ? 'bg-gradient-to-b from-violet-500 to-violet-700 text-white'
+                            : 'bg-[#12101d] border border-white/8 text-zinc-100'
                         }`}
                       >
-                        <p>{msg.content}</p>
-                        <p className="text-xs mt-1 opacity-70">
+                        <p className="break-words">{msg.content}</p>
+                        <p className="text-[11px] mt-1 opacity-70">
                           {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -282,18 +299,19 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Message Input */}
-                <form onSubmit={sendMessage} className="p-4 border-t border-zinc-800">
+                <form onSubmit={sendMessage} className="p-3 sm:p-4 border-t border-white/10 shrink-0">
                   <div className="flex gap-2">
                     <Input
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder="Type a message..."
-                      className="bg-zinc-800/50 border-zinc-700 text-white"
+                      className="h-10 bg-[#12101d] border-white/10 text-base sm:text-sm text-white"
                       disabled={sending}
                     />
                     <Button 
                       type="submit" 
-                      className="bg-purple-600 hover:bg-purple-500"
+                      aria-label="Send message"
+                      className="h-10 w-10 p-0 sm:w-auto sm:px-4 bg-violet-600 hover:bg-violet-500 shrink-0"
                       disabled={sending || !newMessage.trim()}
                     >
                       {sending ? (
@@ -306,7 +324,7 @@ export default function MessagesPage() {
                 </form>
               </>
             ) : (
-              <div className="flex-1 flex items-center justify-center text-zinc-500">
+              <div className="flex-1 flex items-center justify-center p-6 text-center text-zinc-500">
                 Select a conversation to start messaging
               </div>
             )}

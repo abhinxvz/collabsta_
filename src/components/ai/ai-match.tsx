@@ -69,11 +69,11 @@ export function AIMatch() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500">
+        <Button className="flex-1 sm:flex-initial bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500">
           <Sparkles className="h-4 w-4 mr-2" /> AI Match
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-zinc-900 border-zinc-800 max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="bg-zinc-900 border-zinc-800 sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-white flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-purple-400" />
@@ -106,7 +106,7 @@ export function AIMatch() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label className="text-zinc-300">Campaign Type</Label>
                 <Select value={form.campaignType} onValueChange={(v) => setForm({ ...form, campaignType: v })}>
@@ -166,9 +166,9 @@ export function AIMatch() {
               {matches.map((match, i) => (
                 <Card key={match.id} className="bg-zinc-800/50 border-zinc-700">
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
-                      <div className="relative">
-                        <Avatar className="h-14 w-14 border-2 border-purple-500/30">
+                    <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+                      <div className="relative shrink-0">
+                        <Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-purple-500/30">
                           <AvatarImage src={match.creator.avatar_url} />
                           <AvatarFallback className="bg-purple-500/20 text-purple-300">
                             {match.creator.name?.charAt(0)}
@@ -178,11 +178,11 @@ export function AIMatch() {
                           {i + 1}
                         </div>
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <h4 className="font-semibold text-white">{match.creator.name}</h4>
-                            <p className="text-sm text-zinc-500">@{match.creator.username}</p>
+                      <div className="flex-1 min-w-0 w-full">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <h4 className="font-semibold text-white truncate">{match.creator.name}</h4>
+                            <p className="text-sm text-zinc-500 truncate">@{match.creator.username}</p>
                           </div>
                           <div className="text-right">
                             <div className="flex items-center gap-1 text-purple-400">

@@ -115,46 +115,48 @@ export default function AvailabilityPage() {
   const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Availability Calendar</h1>
-          <p className="text-zinc-400">Manage when you're available for collaborations</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Availability Calendar</h1>
+          <p className="text-sm sm:text-base text-zinc-400">Manage when you&apos;re available for collaborations</p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+        <div className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
           {/* Calendar Header */}
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex justify-between items-center gap-2 mb-5 sm:mb-6">
             <Button
               variant="outline"
+              size="sm"
               onClick={previousMonth}
-              className="border-zinc-700 text-zinc-300"
+              className="border-zinc-700 text-zinc-300 px-2.5 sm:px-4"
             >
-              ← Previous
+              ← <span className="hidden sm:inline ml-1">Previous</span>
             </Button>
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-base sm:text-xl font-bold text-white text-center">
               {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
             </h2>
             <Button
               variant="outline"
+              size="sm"
               onClick={nextMonth}
-              className="border-zinc-700 text-zinc-300"
+              className="border-zinc-700 text-zinc-300 px-2.5 sm:px-4"
             >
-              Next →
+              <span className="hidden sm:inline mr-1">Next</span> →
             </Button>
           </div>
 
           {/* Week Days */}
-          <div className="grid grid-cols-7 gap-2 mb-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
             {weekDays.map(day => (
-              <div key={day} className="text-center text-sm font-semibold text-zinc-500 py-2">
+              <div key={day} className="text-center text-[11px] sm:text-sm font-semibold text-zinc-500 py-1.5 sm:py-2">
                 {day}
               </div>
             ))}
           </div>
 
           {/* Calendar Days */}
-          <div className="grid grid-cols-7 gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {days.map((date, index) => {
               if (!date) {
                 return <div key={`empty-${index}`} className="aspect-square" />
@@ -172,18 +174,18 @@ export default function AvailabilityPage() {
                   disabled={past}
                   className={`
                     aspect-square rounded-lg flex flex-col items-center justify-center
-                    transition-all relative
+                    transition-all relative text-xs sm:text-base
                     ${past ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}
                     ${today ? 'ring-2 ring-purple-500' : ''}
                     ${isAvailable 
-                      ? 'bg-green-500/20 border-2 border-green-500/50 hover:bg-green-500/30' 
-                      : 'bg-red-500/20 border-2 border-red-500/50 hover:bg-red-500/30'
+                      ? 'bg-green-500/20 border sm:border-2 border-green-500/50 hover:bg-green-500/30' 
+                      : 'bg-red-500/20 border sm:border-2 border-red-500/50 hover:bg-red-500/30'
                     }
                   `}
                 >
                   <span className="text-white font-semibold">{date.getDate()}</span>
                   {!past && (
-                    <div className="absolute bottom-1">
+                    <div className="hidden sm:block absolute bottom-1">
                       {isAvailable ? (
                         <Check className="h-3 w-3 text-green-400" weight="bold" />
                       ) : (
@@ -197,7 +199,7 @@ export default function AvailabilityPage() {
           </div>
 
           {/* Legend */}
-          <div className="flex gap-6 mt-6 pt-6 border-t border-zinc-800 justify-center">
+          <div className="flex flex-wrap gap-4 sm:gap-6 mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-zinc-800 justify-center">
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 rounded bg-green-500/20 border-2 border-green-500/50" />
               <span className="text-sm text-zinc-400">Available</span>

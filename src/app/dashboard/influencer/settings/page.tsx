@@ -127,16 +127,16 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
-          <p className="text-zinc-400">Manage your account settings</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Settings</h1>
+          <p className="text-sm sm:text-base text-zinc-400">Manage your account settings</p>
         </div>
 
         <div className="space-y-6">
           {/* Profile Settings */}
-          <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+          <div className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
             <div className="flex items-center gap-3 mb-6">
               <User className="h-6 w-6 text-purple-500" weight="duotone" />
               <h2 className="text-xl font-bold text-white">Profile Information</h2>
@@ -169,7 +169,7 @@ export default function SettingsPage() {
                   placeholder="Tell us about yourself..."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">Instagram</Label>
                   <Input
@@ -225,7 +225,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Password Settings */}
-          <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+          <div className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
             <div className="flex items-center gap-3 mb-6">
               <Lock className="h-6 w-6 text-purple-500" weight="duotone" />
               <h2 className="text-xl font-bold text-white">Change Password</h2>

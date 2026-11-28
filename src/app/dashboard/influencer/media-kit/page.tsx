@@ -107,16 +107,16 @@ export default function MediaKitPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Media Kit</h1>
-            <p className="text-zinc-400">Generate your professional media kit</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Media Kit</h1>
+            <p className="text-sm sm:text-base text-zinc-400">Generate your professional media kit</p>
           </div>
           <Button
             onClick={generatePDF}
-            className="bg-purple-600 hover:bg-purple-500"
+            className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500"
             disabled={generating}
           >
             {generating ? (
@@ -134,7 +134,7 @@ export default function MediaKitPage() {
         </div>
 
         {/* Stats Input */}
-        <div className="mb-8 p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+        <div className="mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
           <h2 className="text-xl font-bold text-white mb-4">Update Your Stats</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
@@ -206,20 +206,20 @@ export default function MediaKitPage() {
         </div>
 
         {/* Media Kit Preview */}
-        <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+        <div className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
           <div className="flex items-center gap-2 mb-4">
             <Eye className="h-5 w-5 text-purple-500" weight="bold" />
             <h2 className="text-xl font-bold text-white">Preview</h2>
           </div>
           
-          <div ref={mediaKitRef} className="bg-gradient-to-br from-zinc-900 to-black p-12 rounded-xl">
+          <div ref={mediaKitRef} className="bg-gradient-to-br from-zinc-900 to-black p-5 sm:p-12 rounded-xl">
             {/* Header */}
-            <div className="text-center mb-12">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-5xl font-bold">
+            <div className="text-center mb-8 sm:mb-12">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-4xl sm:text-5xl font-bold">
                 {profile?.name?.charAt(0).toUpperCase()}
               </div>
-              <h1 className="text-4xl font-bold text-white mb-2">{profile?.name}</h1>
-              <p className="text-xl text-purple-400">@{profile?.username}</p>
+              <h1 className="text-2xl sm:text-4xl font-bold text-white mb-1.5 sm:mb-2">{profile?.name}</h1>
+              <p className="text-base sm:text-xl text-purple-400">@{profile?.username}</p>
               {profile?.influencer_details?.niche && (
                 <p className="text-zinc-400 mt-2">{profile.influencer_details.niche} Creator</p>
               )}
@@ -227,13 +227,13 @@ export default function MediaKitPage() {
 
             {/* Bio */}
             {profile?.bio && (
-              <div className="mb-12 text-center max-w-2xl mx-auto">
-                <p className="text-zinc-300 text-lg">{profile.bio}</p>
+              <div className="mb-8 sm:mb-12 text-center max-w-2xl mx-auto">
+                <p className="text-zinc-300 text-sm sm:text-lg">{profile.bio}</p>
               </div>
             )}
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
               {stats.instagram_followers && (
                 <div className="text-center p-6 rounded-xl bg-zinc-800/50 border border-zinc-700">
                   <p className="text-sm text-zinc-400 mb-2">Instagram</p>

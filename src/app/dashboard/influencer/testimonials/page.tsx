@@ -122,16 +122,16 @@ export default function TestimonialsPage() {
   }
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Testimonials</h1>
-            <p className="text-zinc-400">Showcase client feedback and reviews</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Testimonials</h1>
+            <p className="text-sm sm:text-base text-zinc-400">Showcase client feedback and reviews</p>
           </div>
           <Button
             onClick={() => setShowForm(true)}
-            className="bg-purple-600 hover:bg-purple-500"
+            className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500"
           >
             <Plus className="h-5 w-5 mr-2" weight="bold" />
             Add Testimonial
@@ -139,7 +139,7 @@ export default function TestimonialsPage() {
         </div>
 
         {showForm && (
-          <div className="mb-8 p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+          <div className="mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
             <h2 className="text-xl font-bold text-white mb-4">New Testimonial</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -211,16 +211,16 @@ export default function TestimonialsPage() {
           </div>
         )}
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {testimonials.length === 0 ? (
-            <div className="col-span-2 text-center py-12 text-zinc-500">
+            <div className="col-span-full text-center py-12 text-zinc-500">
               No testimonials yet. Add your first client review!
             </div>
           ) : (
             testimonials.map((testimonial) => (
               <div
                 key={testimonial.id}
-                className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all relative"
+                className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all relative"
               >
                 <Quotes className="absolute top-4 right-4 h-12 w-12 text-purple-500/20" weight="fill" />
                 

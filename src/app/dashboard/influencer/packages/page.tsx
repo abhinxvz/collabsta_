@@ -178,12 +178,12 @@ export default function PackagesPage() {
     : 0
 
   return (
-    <div className="min-h-screen p-8">
+    <div className="min-h-[calc(100dvh-4.5rem)] p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Package Deals</h1>
-            <p className="text-zinc-400">Bundle services and offer discounts</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">Package Deals</h1>
+            <p className="text-sm sm:text-base text-zinc-400">Bundle services and offer discounts</p>
           </div>
           <Button
             onClick={() => {
@@ -191,7 +191,7 @@ export default function PackagesPage() {
               setEditingPackage(null)
               setFormData({ title: '', description: '', selectedServices: [], package_price: '' })
             }}
-            className="bg-purple-600 hover:bg-purple-500"
+            className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500"
           >
             <Plus className="h-5 w-5 mr-2" weight="bold" />
             Create Package
@@ -199,7 +199,7 @@ export default function PackagesPage() {
         </div>
 
         {showForm && (
-          <div className="mb-8 p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+          <div className="mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800">
             <h2 className="text-xl font-bold text-white mb-4">
               {editingPackage ? 'Edit Package' : 'New Package'}
             </h2>
@@ -304,13 +304,13 @@ export default function PackagesPage() {
               return (
                 <div
                   key={pkg.id}
-                  className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all"
+                  className="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-purple-500/50 transition-all"
                 >
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <Package className="h-6 w-6 text-purple-500" weight="duotone" />
-                        <h3 className="text-xl font-bold text-white">{pkg.title}</h3>
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                        <Package className="h-5 w-5 sm:h-6 sm:w-6 text-purple-500 shrink-0" weight="duotone" />
+                        <h3 className="text-lg sm:text-xl font-bold text-white">{pkg.title}</h3>
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-medium ${
                             pkg.is_active
@@ -324,24 +324,24 @@ export default function PackagesPage() {
                           {discountPercent}% OFF
                         </span>
                       </div>
-                      <p className="text-zinc-400 mb-4">{pkg.description}</p>
+                      <p className="text-sm sm:text-base text-zinc-400 mb-4">{pkg.description}</p>
                       <div className="mb-4">
-                        <p className="text-sm text-zinc-500 mb-2">Includes:</p>
-                        <p className="text-white">{getServiceNames(pkg.service_ids)}</p>
+                        <p className="text-sm text-zinc-500 mb-1">Includes:</p>
+                        <p className="text-sm sm:text-base text-white">{getServiceNames(pkg.service_ids)}</p>
                       </div>
-                      <div className="flex gap-6 text-sm">
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                         <span className="text-zinc-500">
                           Original: <span className="line-through text-zinc-400">₹{pkg.original_price}</span>
                         </span>
                         <span className="text-zinc-500">
-                          Package Price: <span className="text-white font-semibold text-lg">₹{pkg.package_price}</span>
+                          Package Price: <span className="text-white font-semibold text-base sm:text-lg">₹{pkg.package_price}</span>
                         </span>
                         <span className="text-green-400">
                           Save ₹{savings}
                         </span>
                       </div>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2 pt-3 md:pt-0 border-t md:border-t-0 border-zinc-800">
                       <Button
                         size="sm"
                         variant="outline"

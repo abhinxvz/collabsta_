@@ -47,32 +47,32 @@ export function OrdersTab({ orders, role, onUpdate }: OrdersTabProps) {
               const StatusIcon = config.icon
               return (
                 <div key={order.id} className="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-300 font-medium">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-300 font-medium shrink-0">
                         {role === 'influencer' ? order.brand?.name?.charAt(0) : order.influencer?.name?.charAt(0)}
                       </div>
-                      <div>
-                        <h3 className="font-semibold text-white">{order.service?.title}</h3>
-                        <p className="text-sm text-zinc-500">
+                      <div className="min-w-0">
+                        <h3 className="font-semibold text-white truncate">{order.service?.title}</h3>
+                        <p className="text-sm text-zinc-500 truncate">
                           {role === 'influencer' ? `From: ${order.brand?.name}` : `Creator: ${order.influencer?.name}`}
                         </p>
                       </div>
                     </div>
-                    <Badge className={`${config.color} border`}>
+                    <Badge className={`${config.color} border self-start shrink-0`}>
                       <StatusIcon className="h-3 w-3 mr-1" />
                       {config.label}
                     </Badge>
                   </div>
                   
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="text-white font-medium">₹{order.amount.toLocaleString()}</span>
                       {role === 'influencer' && (
-                        <span className="text-green-400 ml-2">(You earn: ₹{order.influencer_earning.toLocaleString()})</span>
+                        <span className="text-green-400">(You earn: ₹{order.influencer_earning.toLocaleString()})</span>
                       )}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       {role === 'influencer' && order.status === 'paid' && (
                         <Button size="sm" onClick={() => updateStatus(order.id, 'in_progress')} className="bg-purple-600 hover:bg-purple-500">
                           Start Work

@@ -82,11 +82,11 @@ export function ServicesTab() {
 
   return (
     <Card className="bg-zinc-900/50 border-zinc-800">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <CardTitle className="text-white">Your Services</CardTitle>
         <Dialog open={isOpen} onOpenChange={(open) => { setIsOpen(open); if (!open) { setEditing(null); setForm({ title: '', description: '', price: '', delivery_days: '', revisions: '', category: '' }) } }}>
           <DialogTrigger asChild>
-            <Button className="bg-purple-600 hover:bg-purple-500">
+            <Button className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500">
               <Plus className="h-4 w-4 mr-2" /> Add Service
             </Button>
           </DialogTrigger>
@@ -110,7 +110,7 @@ export function ServicesTab() {
                 </div>
                 <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What's included..." className="bg-zinc-800/50 border-zinc-700 text-white" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">Price (₹)</Label>
                   <Input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="5000" className="bg-zinc-800/50 border-zinc-700 text-white" required />
@@ -120,7 +120,7 @@ export function ServicesTab() {
                   <Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} placeholder="Content Creation" className="bg-zinc-800/50 border-zinc-700 text-white" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">Delivery (days)</Label>
                   <Input type="number" value={form.delivery_days} onChange={(e) => setForm({ ...form, delivery_days: e.target.value })} placeholder="3" className="bg-zinc-800/50 border-zinc-700 text-white" required />
@@ -148,23 +148,25 @@ export function ServicesTab() {
         ) : (
           <div className="grid gap-4">
             {services.map((service) => (
-              <div key={service.id} className="flex items-center justify-between p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
-                <div className="flex-1">
-                  <h3 className="font-semibold text-white">{service.title}</h3>
-                  <p className="text-sm text-zinc-500 line-clamp-1">{service.description}</p>
-                  <div className="flex items-center gap-4 mt-2 text-xs text-zinc-500">
+              <div key={service.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-white truncate">{service.title}</h3>
+                  <p className="text-sm text-zinc-500 line-clamp-2 sm:line-clamp-1">{service.description}</p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-zinc-500">
                     <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {service.delivery_days} days</span>
                     <span className="flex items-center gap-1"><RefreshCw className="h-3 w-3" /> {service.revisions} revisions</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-xl font-bold text-purple-400">₹{service.price.toLocaleString()}</span>
-                  <Button variant="ghost" size="icon" onClick={() => openEdit(service)} className="text-zinc-400 hover:text-white hover:bg-zinc-700">
-                    <Edit className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleDelete(service.id)} className="text-zinc-400 hover:text-red-400 hover:bg-zinc-700">
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-700/60">
+                  <span className="text-lg sm:text-xl font-bold text-purple-400">₹{service.price.toLocaleString()}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Button variant="ghost" size="icon" onClick={() => openEdit(service)} aria-label="Edit service" className="text-zinc-400 hover:text-white hover:bg-zinc-700">
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => handleDelete(service.id)} aria-label="Delete service" className="text-zinc-400 hover:text-red-400 hover:bg-zinc-700">
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}
