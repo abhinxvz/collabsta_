@@ -21,134 +21,186 @@ import {
   MobileNavMenu,
   MobileNavToggle,
 } from '@/components/ui/resizable-navbar'
-import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { useAuthStore } from '@/store/auth'
 import { createClient } from '@/lib/supabase/client'
-import { SignOut, User, SquaresFour } from '@phosphor-icons/react'
+import { SignOut, User, SquaresFour, CaretDown } from '@phosphor-icons/react'
 
-const navItems: { name: string; link: string }[] = []
+const navItems: { name: string; link: string }[] = [
+  { name: 'About', link: '/#about' },
+  { name: 'Categories', link: '/#categories' },
+  { name: 'Platform', link: '/#platform' },
+  { name: 'Explore', link: '/explore' },
+  { name: 'Pricing', link: '/#pricing' },
+  { name: 'Contact', link: '/#contact' },
+]
 
 export function NavbarComponent() {
   const { user } = useAuthStore()
   const router = useRouter()
-  const supabase = createClient()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const handleSignOut = async () => {
+    const supabase = createClient()
     await supabase.auth.signOut()
+    setIsMobileMenuOpen(false)
     router.push('/')
     router.refresh()
   }
 
   return (
-    <Navbar className="top-0">
+    <Navbar>
       {/* Desktop Navigation */}
-      <NavBody className="bg-[#09090b]/80 border border-zinc-800/50">
-        <Link href="/" className="relative z-20 flex items-center gap-2 px-2 py-1">
-          <img src="/collabsta24.png" alt="Collabsta" className="w-8 h-8 rounded-lg" />
-          <span className="font-bold text-xl text-white">Collabsta</span>
+      <NavBody>
+        <Link href="/" className="relative z-20 flex items-center gap-2">
+          <img src="/collabsta24.png" alt="Collabsta" className="h-6 w-6 rounded-full object-cover" />
+          <span className="font-display font-semibold text-sm tracking-tight text-white">Collabsta</span>
         </Link>
 
-        <NavItems items={navItems} className="text-zinc-400" />
+        <NavItems items={navItems} />
 
-        <div className="relative z-20 flex items-center gap-4">
-                    {user ? (
+        <div className="relative z-20 flex items-center gap-2.5">
+          {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                  <Avatar className="h-10 w-10 border-2 border-purple-500/50">
+                <Button
+                  variant="ghost"
+                  className="h-8 rounded-full border border-white/10 bg-white/[0.04] pl-1.5 pr-2.5 hover:bg-white/[0.08]"
+                >
+                  <Avatar className="h-5 w-5 border border-violet-400/40 mr-2">
                     <AvatarImage src={user.avatar_url || ''} alt={user.name} />
-                    <AvatarFallback className="bg-purple-500/20 text-purple-300">
+                    <AvatarFallback className="bg-violet-500/25 text-violet-200 text-[10px]">
                       {user.name?.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
+                  <span className="text-xs font-medium text-zinc-200 max-w-[100px] truncate">
+                    {user.name?.split(' ')[0] || user.username}
+                  </span>
+                  <CaretDown className="ml-1.5 h-3 w-3 text-zinc-400" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-zinc-900 border-zinc-800" align="end">
-                <div className="px-2 py-1.5">
-                  <p className="text-sm font-medium text-white">{user.name}</p>
-                  <p className="text-xs text-zinc-500">@{user.username}</p>
+              <DropdownMenuContent className="w-56 bg-[#0d0a18] border-white/10" align="end">
+                <div className="px-2.5 py-2">
+                  <p className="text-sm font-medium text-white truncate">{user.name}</p>
+                  <p className="text-xs text-zinc-400 truncate">@{user.username}</p>
                 </div>
-                <DropdownMenuSeparator className="bg-zinc-800" />
-                                <DropdownMenuItem asChild className="text-zinc-300 focus:bg-zinc-800 focus:text-white">
+                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuItem asChild className="text-zinc-200 focus:bg-violet-500/15 focus:text-white">
                   <Link href={`/dashboard/${user.role}`} className="cursor-pointer">
-                    <SquaresFour className="mr-2 h-4 w-4" weight="duotone" />
+                    <SquaresFour className="mr-2 h-4 w-4 text-violet-400" weight="duotone" />
                     Dashboard
                   </Link>
                 </DropdownMenuItem>
                 {user.role === 'influencer' && (
-                  <DropdownMenuItem asChild className="text-zinc-300 focus:bg-zinc-800 focus:text-white">
+                  <DropdownMenuItem asChild className="text-zinc-200 focus:bg-violet-500/15 focus:text-white">
                     <Link href={`/${user.username}`} className="cursor-pointer">
-                      <User className="mr-2 h-4 w-4" weight="duotone" />
-                      My Store
+                      <User className="mr-2 h-4 w-4 text-violet-400" weight="duotone" />
+                      My Storefront
                     </Link>
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuSeparator className="bg-zinc-800" />
-                <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer text-red-400 focus:bg-zinc-800 focus:text-red-400">
+                <DropdownMenuSeparator className="bg-white/10" />
+                <DropdownMenuItem
+                  onClick={handleSignOut}
+                  className="cursor-pointer text-red-400 focus:bg-red-500/10 focus:text-red-300"
+                >
                   <SignOut className="mr-2 h-4 w-4" weight="duotone" />
                   Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <>
-              <Link href="/auth/login" className="text-zinc-300 hover:text-white text-sm font-medium transition-colors">
+            <div className="flex items-center gap-2">
+              <Link
+                href="/auth/login"
+                className="px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+              >
                 Login
               </Link>
-              <ShimmerButton href="/auth/signup">
+              <Link
+                href="/auth/signup"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white hover:border-violet-400/40 hover:bg-white/[0.08] transition-all"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
                 Get Started
-              </ShimmerButton>
-            </>
+              </Link>
+            </div>
           )}
         </div>
       </NavBody>
 
       {/* Mobile Navigation */}
-      <MobileNav className="bg-[#09090b]/80 border border-zinc-800/50">
+      <MobileNav>
         <MobileNavHeader>
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/collabsta24.png" alt="Collabsta" className="w-8 h-8 rounded-lg" />
-            <span className="font-bold text-xl text-white">Collabsta</span>
+          <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
+            <img src="/collabsta24.png" alt="Collabsta" className="h-6 w-6 rounded-full object-cover" />
+            <span className="font-display font-semibold text-sm tracking-tight text-white">Collabsta</span>
           </Link>
-          <MobileNavToggle isOpen={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
+          <MobileNavToggle
+            isOpen={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          />
         </MobileNavHeader>
 
-        <MobileNavMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} className="bg-zinc-900 border border-zinc-800">
-          {navItems.map((item, idx) => (
-            <a
-              key={idx}
-              href={item.link}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full text-zinc-300 hover:text-white py-2"
-            >
-              {item.name}
-            </a>
-          ))}
-          <div className="flex flex-col gap-2 w-full pt-4 border-t border-zinc-800">
+        <MobileNavMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)}>
+          <div className="flex w-full flex-col gap-1">
+            {navItems.map((item, idx) => (
+              <Link
+                key={idx}
+                href={item.link}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-2 flex w-full flex-col gap-2 border-t border-white/10 pt-3">
             {user ? (
               <>
-                <Link href={`/dashboard/${user.role}`} className="text-zinc-300 hover:text-white py-2">
+                <Link
+                  href={`/dashboard/${user.role}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
+                >
+                  <SquaresFour className="h-4 w-4 text-violet-400" weight="duotone" />
                   Dashboard
                 </Link>
                 {user.role === 'influencer' && (
-                  <Link href={`/${user.username}`} className="text-zinc-300 hover:text-white py-2">
-                    My Store
+                  <Link
+                    href={`/${user.username}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
+                  >
+                    <User className="h-4 w-4 text-violet-400" weight="duotone" />
+                    My Storefront
                   </Link>
                 )}
-                <button onClick={handleSignOut} className="text-red-400 hover:text-red-300 py-2 text-left">
+                <button
+                  onClick={handleSignOut}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-400 hover:bg-red-500/10"
+                >
+                  <SignOut className="h-4 w-4" weight="duotone" />
                   Sign out
                 </button>
               </>
-                        ) : (
-              <>
-                <Link href="/auth/login" className="w-full text-zinc-300 hover:text-white py-2">
+            ) : (
+              <div className="flex flex-col gap-2">
+                <Link
+                  href="/auth/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full rounded-full border border-white/10 bg-white/[0.04] py-2.5 text-center text-sm font-medium text-zinc-200 hover:text-white"
+                >
                   Login
                 </Link>
-                <ShimmerButton href="/auth/signup" className="w-full">
+                <Link
+                  href="/auth/signup"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full rounded-full bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] py-2.5 text-center text-sm font-semibold text-white"
+                >
                   Get Started
-                </ShimmerButton>
-              </>
+                </Link>
+              </div>
             )}
           </div>
         </MobileNavMenu>
@@ -157,5 +209,4 @@ export function NavbarComponent() {
   )
 }
 
-// Keep the old export name for backwards compatibility
 export { NavbarComponent as Navbar }

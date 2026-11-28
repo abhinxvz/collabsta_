@@ -1,4 +1,5 @@
 "use client";
+
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import {
@@ -7,9 +8,8 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "motion/react";
-
+import Link from "next/link";
 import React, { useRef, useState } from "react";
-
 
 interface NavbarProps {
   children: React.ReactNode;
@@ -51,25 +51,23 @@ interface MobileNavMenuProps {
 
 export const Navbar = ({ children, className }: NavbarProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollY } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
+  const { scrollY } = useScroll();
   const [visible, setVisible] = useState<boolean>(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 100) {
-      setVisible(true);
-    } else {
-      setVisible(false);
-    }
+    setVisible(latest > 24);
   });
 
   return (
-    <motion.div
+    <motion.header
       ref={ref}
-      // IMPORTANT: Change this to class of `fixed` if you want the navbar to be fixed
-      className={cn("sticky inset-x-0 top-20 z-40 w-full", className)}
+      className={cn(
+        "sticky inset-x-0 top-0 z-40 w-full transition-colors duration-200",
+        visible
+          ? "bg-[#080514]/88 backdrop-blur-xl border-b border-white/[0.08]"
+          : "bg-[#090517]/55 backdrop-blur-md border-b border-white/[0.06]",
+        className,
+      )}
     >
       {React.Children.map(children, (child) =>
         React.isValidElement(child)
@@ -79,37 +77,20 @@ export const Navbar = ({ children, className }: NavbarProps) => {
             )
           : child,
       )}
-    </motion.div>
+    </motion.header>
   );
 };
 
-export const NavBody = ({ children, className, visible }: NavBodyProps) => {
+export const NavBody = ({ children, className }: NavBodyProps) => {
   return (
-    <motion.div
-      animate={{
-        backdropFilter: visible ? "blur(12px)" : "blur(8px)",
-        boxShadow: visible
-          ? "0 0 24px rgba(168, 85, 247, 0.15), 0 1px 1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(168, 85, 247, 0.1)"
-          : "none",
-        width: visible ? "60%" : "100%",
-        y: visible ? 20 : 0,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 50,
-      }}
-      style={{
-        minWidth: "700px",
-      }}
+    <div
       className={cn(
-        "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-full bg-[#09090b]/80 px-4 py-2 lg:flex border border-zinc-800/50",
-        visible && "bg-[#09090b]/90 border-purple-500/20",
+        "relative z-[60] mx-auto hidden w-full max-w-6xl flex-row items-center justify-between px-4 sm:px-6 lg:px-8 h-16 lg:flex",
         className,
       )}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -117,61 +98,45 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <motion.div
+    <nav
+      aria-label="Primary Navigation"
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-zinc-400 transition duration-200 hover:text-white lg:flex lg:space-x-2",
+        "pointer-events-none absolute inset-0 hidden flex-1 flex-row items-center justify-center gap-1 text-xs font-medium text-zinc-400 lg:flex",
         className,
       )}
     >
       {items.map((item, idx) => (
-        <a
+        <Link
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className="relative px-4 py-2 text-zinc-400 hover:text-white transition-colors"
+          className="pointer-events-auto relative px-3.5 py-1.5 text-zinc-400 hover:text-white transition-colors"
           key={`link-${idx}`}
           href={item.link}
         >
           {hovered === idx && (
             <motion.div
               layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-purple-500/20"
+              className="absolute inset-0 h-full w-full rounded-full bg-white/[0.06]"
             />
           )}
           <span className="relative z-20">{item.name}</span>
-        </a>
+        </Link>
       ))}
-    </motion.div>
+    </nav>
   );
 };
 
-export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
+export const MobileNav = ({ children, className }: MobileNavProps) => {
   return (
-    <motion.div
-      animate={{
-        backdropFilter: visible ? "blur(12px)" : "blur(8px)",
-        boxShadow: visible
-          ? "0 0 24px rgba(168, 85, 247, 0.15), 0 1px 1px rgba(0, 0, 0, 0.1)"
-          : "none",
-        width: visible ? "90%" : "100%",
-        paddingRight: visible ? "12px" : "0px",
-        paddingLeft: visible ? "12px" : "0px",
-        borderRadius: visible ? "12px" : "2rem",
-        y: visible ? 20 : 0,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 50,
-      }}
+    <div
       className={cn(
-        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-[#09090b]/80 px-4 py-2 lg:hidden border border-zinc-800/50",
-        visible && "bg-[#09090b]/90 border-purple-500/20",
+        "relative z-50 mx-auto flex w-full flex-col items-center justify-between px-4 py-3 lg:hidden",
         className,
       )}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -201,13 +166,16 @@ export const MobileNavMenu = ({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
+          exit={{ opacity: 0, y: -8 }}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-4 rounded-xl bg-zinc-900/95 backdrop-blur-xl px-4 py-6 shadow-[0_0_24px_rgba(168,_85,_247,_0.1)] border border-zinc-800",
+            "absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 flex flex-col items-start justify-start gap-2 rounded-2xl bg-[#0b0816]/98 backdrop-blur-xl px-4 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-white/10",
             className,
           )}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") onClose();
+          }}
         >
           {children}
         </motion.div>
@@ -223,66 +191,18 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <IconX className="text-white cursor-pointer" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-white cursor-pointer" onClick={onClick} />
-  );
-};
-
-export const NavbarLogo = () => {
   return (
-    <a
-      href="#"
-      className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={isOpen ? "Close menu" : "Open menu"}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/10 transition-colors"
     >
-      <img
-        src="https://assets.aceternity.com/logo-dark.png"
-        alt="logo"
-        width={30}
-        height={30}
-      />
-      <span className="font-medium text-black dark:text-white">Startup</span>
-    </a>
-  );
-};
-
-export const NavbarButton = ({
-  href,
-  as: Tag = "a",
-  children,
-  className,
-  variant = "primary",
-  ...props
-}: {
-  href?: string;
-  as?: React.ElementType;
-  children: React.ReactNode;
-  className?: string;
-  variant?: "primary" | "secondary" | "dark" | "gradient";
-} & (
-  | React.ComponentPropsWithoutRef<"a">
-  | React.ComponentPropsWithoutRef<"button">
-)) => {
-  const baseStyles =
-    "px-4 py-2 rounded-full text-sm font-medium relative cursor-pointer hover:-translate-y-0.5 transition duration-200 inline-block text-center";
-
-  const variantStyles = {
-    primary:
-      "bg-purple-600 text-white hover:bg-purple-500 shadow-[0_0_20px_rgba(168,_85,_247,_0.3)]",
-    secondary: "bg-transparent text-zinc-300 hover:text-white",
-    dark: "bg-zinc-800 text-white hover:bg-zinc-700",
-    gradient:
-      "bg-gradient-to-r from-purple-600 to-purple-500 text-white shadow-[0_0_20px_rgba(168,_85,_247,_0.4)]",
-  };
-
-  return (
-    <Tag
-      href={href || undefined}
-      className={cn(baseStyles, variantStyles[variant], className)}
-      {...props}
-    >
-      {children}
-    </Tag>
+      {isOpen ? (
+        <IconX className="h-4 w-4" />
+      ) : (
+        <IconMenu2 className="h-4 w-4" />
+      )}
+    </button>
   );
 };

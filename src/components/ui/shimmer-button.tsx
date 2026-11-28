@@ -11,6 +11,7 @@ interface ShimmerButtonProps {
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
   showArrow?: boolean
+  variant?: 'primary' | 'secondary'
 }
 
 export function ShimmerButton({
@@ -21,39 +22,44 @@ export function ShimmerButton({
   type = 'button',
   disabled = false,
   showArrow = true,
+  variant = 'primary',
 }: ShimmerButtonProps) {
+  const isPrimary = variant === 'primary'
+
   const content = (
-    <>
-      <span className="absolute inset-0 overflow-hidden rounded-full">
-        <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(168,85,247,0.6)_0%,rgba(168,85,247,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      </span>
-                  <div className="relative flex space-x-2 items-center z-10 rounded-full bg-zinc-950 py-2 px-5 ring-1 ring-white/10 justify-center">
-        <span className="flex items-center gap-2">{children}</span>
-        {showArrow && (
-          <svg
-            fill="none"
-            height="16"
-            viewBox="0 0 24 24"
-            width="16"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M10.75 8.75L14.25 12L10.75 15.25"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.5"
-            />
-          </svg>
-        )}
-      </div>
-      <span className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-purple-500/0 via-purple-500/90 to-purple-500/0 transition-opacity duration-500 group-hover:opacity-40" />
-    </>
+    <span
+      className={cn(
+        'relative flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200',
+        isPrimary
+          ? 'bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] text-white shadow-[0_0_24px_rgba(124,58,237,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] group-hover:brightness-110 group-hover:shadow-[0_0_32px_rgba(139,92,246,0.65),inset_0_1px_0_rgba(255,255,255,0.35)]'
+          : 'bg-[#0e0b1a]/90 text-zinc-200 ring-1 ring-white/12 group-hover:bg-[#161128] group-hover:text-white group-hover:ring-violet-400/40'
+      )}
+    >
+      <span className="flex items-center gap-2">{children}</span>
+      {showArrow && (
+        <svg
+          fill="none"
+          height="16"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+          className="transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          <path
+            d="M10.75 8.75L14.25 12L10.75 15.25"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.75"
+          />
+        </svg>
+      )}
+    </span>
   )
 
   const baseClasses = cn(
-    'bg-slate-800 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-full p-px text-sm font-semibold leading-6 text-white inline-block',
-    disabled && 'opacity-50 cursor-not-allowed',
+    'group relative inline-flex cursor-pointer items-center justify-center rounded-full no-underline transition-transform duration-200 active:scale-[0.98]',
+    disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
     className
   )
 
