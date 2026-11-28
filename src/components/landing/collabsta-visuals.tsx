@@ -157,7 +157,7 @@ const partnerChannels = [
 
 export function HeroCenterpieceVisual() {
   return (
-    <div className="relative mx-auto mt-10 sm:mt-12 w-full max-w-5xl px-4 select-none">
+    <div className="relative mx-auto mt-8 sm:mt-12 w-full max-w-5xl px-0 sm:px-4 select-none">
       {/* Ambient violet glow */}
       <div
         aria-hidden="true"
@@ -324,8 +324,8 @@ export function HeroCenterpieceVisual() {
       </div>
 
       {/* Trusted Channels & Tech Logo Bar with Official Monochrome Brand Logos */}
-      <div className="mx-auto mt-8 text-center">
-        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs sm:text-sm font-medium text-zinc-300/90">
+      <div className="mx-auto mt-6 sm:mt-8 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:gap-x-7 sm:gap-y-3 text-xs sm:text-sm font-medium text-zinc-300/90">
           {partnerChannels.map(({ name, path }) => (
             <span
               key={name}
@@ -537,9 +537,9 @@ export function SpotlightShowcasePanel() {
   return (
     <section className="relative py-8 sm:py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="violet-mesh-panel relative overflow-hidden rounded-[28px] p-6 sm:p-10 md:p-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
+        <div className="violet-mesh-panel relative overflow-hidden rounded-2xl sm:rounded-[28px] p-5 sm:p-10 md:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+            <div className="min-w-0 lg:col-span-5 space-y-4">
               <p className="text-[11px] font-medium uppercase tracking-widest text-violet-200/80">
                 Direct Creator Infrastructure
               </p>
@@ -564,9 +564,9 @@ export function SpotlightShowcasePanel() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+            <div className="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
               {/* Storefront checkout mockup card (clean vector/gradient preview without category artwork) */}
-              <div className="sm:col-span-5 rounded-2xl border border-white/15 bg-white text-zinc-950 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between">
+              <div className="min-w-0 sm:col-span-5 rounded-2xl border border-white/15 bg-white text-zinc-950 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-700">
@@ -605,7 +605,7 @@ export function SpotlightShowcasePanel() {
               </div>
 
               {/* Dark glass structured deal telemetry card */}
-              <div className="sm:col-span-7 rounded-2xl border border-white/12 bg-[#090714]/90 backdrop-blur-xl p-4 sm:p-5 font-mono text-[11px] text-zinc-300 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between">
+              <div className="min-w-0 sm:col-span-7 rounded-2xl border border-white/12 bg-[#090714]/90 backdrop-blur-xl p-4 sm:p-5 font-mono text-[10px] sm:text-[11px] text-zinc-300 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
                     <div className="flex items-center gap-1.5">
@@ -683,8 +683,8 @@ export function EcosystemHorizonShowcase() {
   const slide = showcaseSlides[slideIndex]
 
   return (
-    <div className="violet-mesh-panel relative mx-auto max-w-5xl overflow-hidden rounded-3xl px-4 py-10 sm:px-10 sm:py-14">
-      <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-8">
+    <div className="violet-mesh-panel relative mx-auto max-w-5xl overflow-hidden rounded-2xl sm:rounded-3xl px-4 py-7 sm:px-10 sm:py-14">
+      <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
         <button
           type="button"
           onClick={() => setSlideIndex((prev) => (prev === 0 ? showcaseSlides.length - 1 : prev - 1))}
@@ -694,8 +694,8 @@ export function EcosystemHorizonShowcase() {
           <ArrowLeft className="h-4 w-4" />
         </button>
 
-        <div className="bento-card w-full max-w-xl rounded-2xl backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
-          <div className="flex flex-col items-center text-center mb-6">
+        <div className="bento-card w-full max-w-xl rounded-2xl backdrop-blur-xl p-5 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
+          <div className="flex flex-col items-center text-center mb-5 sm:mb-6">
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-violet-400/25 bg-violet-500/15 text-violet-200">
               <Users className="h-4 w-4" />
             </div>
@@ -710,7 +710,7 @@ export function EcosystemHorizonShowcase() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="group flex items-center justify-between rounded-xl border border-violet-400/15 bg-[#120d22]/90 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 hover:border-violet-400/50 hover:bg-[#1a1332] transition-all"
+                className="group flex min-h-[42px] items-center justify-between rounded-xl border border-violet-400/15 bg-[#120d22]/90 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 hover:border-violet-400/50 hover:bg-[#1a1332] transition-all"
               >
                 <span className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.9)]" />
@@ -719,6 +719,43 @@ export function EcosystemHorizonShowcase() {
                 <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-violet-300 transition-colors" />
               </Link>
             ))}
+          </div>
+
+          {/* Mobile slide controls */}
+          <div className="mt-5 flex sm:hidden items-center justify-between gap-2 pt-3 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => setSlideIndex((prev) => (prev === 0 ? showcaseSlides.length - 1 : prev - 1))}
+              aria-label="Previous showcase slide"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/45 text-zinc-200"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <div className="flex items-center gap-1.5">
+              {showcaseSlides.map((s, idx) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Show ${s.title}`}
+                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
+                    idx === slideIndex
+                      ? 'bg-violet-600/35 text-white border border-violet-400/40'
+                      : 'text-zinc-400 border border-white/10'
+                  }`}
+                >
+                  {s.title.split(' ')[0]}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSlideIndex((prev) => (prev + 1) % showcaseSlides.length)}
+              aria-label="Next showcase slide"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/45 text-zinc-200"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
 

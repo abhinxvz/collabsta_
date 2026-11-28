@@ -157,10 +157,10 @@ export function DiscoverCollaborateScaleSections() {
   const [selectedHandle, setSelectedHandle] = useState('riya')
 
   return (
-    <div className="space-y-24 sm:space-y-32 py-12 sm:py-16">
+    <div className="space-y-16 sm:space-y-32 py-8 sm:py-16">
       {/* Pillar 1: Discover */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Discover</h2>
           <p className="mt-2.5 text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
             Source high-fit creators by niche, city, and verified engagement in seconds.
@@ -168,9 +168,9 @@ export function DiscoverCollaborateScaleSections() {
         </div>
 
         {/* Wide luminous panel */}
-        <div className="violet-mesh-card rounded-3xl p-6 sm:p-9 mb-5">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-3">
+        <div className="violet-mesh-card rounded-2xl sm:rounded-3xl p-5 sm:p-9 mb-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="min-w-0 lg:col-span-5 space-y-3">
               <h3 className="text-xl font-semibold text-white">Smart Creator Directory</h3>
               <p className="text-xs sm:text-sm text-zinc-300/85 leading-relaxed">
                 Search across vetted influencer storefronts with real follower bands, location filters, and verified badges before sending a single brief.
@@ -185,10 +185,10 @@ export function DiscoverCollaborateScaleSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-white/12 bg-[#090713]/85 backdrop-blur-md p-4 font-mono text-[11px] text-zinc-300">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3 text-[10px] text-zinc-400">
-                <span>GET /explore?niche=Beauty&amp;verified=true</span>
-                <span className="text-emerald-400">200 OK</span>
+            <div className="min-w-0 lg:col-span-7 rounded-2xl border border-white/12 bg-[#090713]/85 backdrop-blur-md p-3.5 sm:p-4 font-mono text-[11px] text-zinc-300">
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-3 text-[10px] text-zinc-400">
+                <span className="truncate">GET /explore?niche=Beauty&amp;verified=true</span>
+                <span className="shrink-0 text-emerald-400">200 OK</span>
               </div>
               <div className="space-y-2">
                 {[
@@ -198,12 +198,12 @@ export function DiscoverCollaborateScaleSections() {
                 ].map((row) => (
                   <div
                     key={row.name}
-                    className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2.5 sm:px-3 py-2"
                   >
-                    <span className="text-white">{row.name}</span>
-                    <span className="text-violet-300">{row.niche}</span>
+                    <span className="text-white truncate">{row.name}</span>
+                    <span className="text-violet-300 shrink-0">{row.niche}</span>
                     <span className="hidden sm:inline text-zinc-400">{row.rate}</span>
-                    <span className="inline-flex items-center gap-1 text-amber-400">
+                    <span className="inline-flex items-center gap-1 text-amber-400 shrink-0">
                       {row.score}
                       <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                     </span>
@@ -217,7 +217,7 @@ export function DiscoverCollaborateScaleSections() {
         {/* 2-col asymmetric split */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Interactive Storefront Preview */}
-          <div className="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
             <div>
               <h3 className="text-lg font-semibold text-white">Storefront Links</h3>
               <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -231,10 +231,10 @@ export function DiscoverCollaborateScaleSections() {
               </Link>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0d0a18] p-4">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0d0a18] p-3.5 sm:p-4">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#141024] px-3 py-1.5 text-xs font-mono text-violet-200 flex-1">
-                  <span className="text-zinc-500">collabsta.bio/</span>
+                <div className="flex min-w-0 items-center gap-1 rounded-xl border border-white/10 bg-[#141024] px-2.5 sm:px-3 py-1.5 text-xs font-mono text-violet-200 flex-1">
+                  <span className="text-zinc-500 shrink-0">collabsta.bio/</span>
                   <input
                     type="text"
                     aria-label="Preview handle"
@@ -242,12 +242,12 @@ export function DiscoverCollaborateScaleSections() {
                     onChange={(e) =>
                       setSelectedHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
                     }
-                    className="w-full bg-transparent text-white focus:outline-none"
+                    className="min-w-0 w-full bg-transparent text-base sm:text-xs text-white focus:outline-none"
                   />
                 </div>
                 <Link
                   href="/auth/signup"
-                  className="rounded-xl bg-violet-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-violet-500 transition-colors"
+                  className="shrink-0 rounded-xl bg-violet-600 px-3 py-2 text-[11px] font-semibold text-white hover:bg-violet-500 transition-colors"
                 >
                   Claim
                 </Link>
@@ -260,7 +260,7 @@ export function DiscoverCollaborateScaleSections() {
           </div>
 
           {/* Nemotron Match Engine Card */}
-          <div className="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between">
             <div>
               <h3 className="text-lg font-semibold text-white">Nemotron AI Match</h3>
               <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -274,7 +274,7 @@ export function DiscoverCollaborateScaleSections() {
               </Link>
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-3 sm:gap-4 rounded-2xl border border-white/10 bg-[#0d0a18] p-5">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 rounded-2xl border border-white/10 bg-[#0d0a18] p-4 sm:p-5">
               {['#Fashion', '#Beauty', '#Tech', '#Art'].map((pill) => (
                 <span
                   key={pill}
@@ -315,7 +315,7 @@ export function DiscoverCollaborateScaleSections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Left tall luminous purple panel */}
-          <div className="violet-mesh-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
+          <div className="violet-mesh-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between sm:min-h-[340px]">
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-xl font-semibold text-white">Escrow Vault</h3>
@@ -353,7 +353,7 @@ export function DiscoverCollaborateScaleSections() {
           </div>
 
           {/* Right brief workflow card */}
-          <div className="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
+          <div className="bento-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-between sm:min-h-[340px]">
             <div>
               <h3 className="text-xl font-semibold text-white">Briefs &amp; Deliverables</h3>
               <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -395,8 +395,8 @@ export function DiscoverCollaborateScaleSections() {
           </p>
         </div>
 
-        <div className="violet-mesh-panel rounded-3xl p-6 sm:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="violet-mesh-panel rounded-2xl sm:rounded-3xl p-5 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-5 space-y-3">
               <h3 className="text-xl font-semibold text-white">Unified Campaign ROI</h3>
               <p className="text-xs sm:text-sm text-zinc-200/85 leading-relaxed">
@@ -412,19 +412,19 @@ export function DiscoverCollaborateScaleSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-3 gap-3">
+            <div className="lg:col-span-7 grid grid-cols-3 gap-2 sm:gap-3">
               {[
-                { label: 'Peak Reach', val: '5.9M+', sub: 'Campaign Views' },
-                { label: 'Payout Safety', val: '100%', sub: 'Escrow Verified' },
-                { label: 'Creator Fee', val: 'Zero', sub: 'Agency Markup' },
+                { label: 'Peak Reach', val: '5.9M+', sub: 'Views' },
+                { label: 'Payout Safety', val: '100%', sub: 'Escrow' },
+                { label: 'Creator Fee', val: 'Zero', sub: 'Markup' },
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/12 bg-black/45 backdrop-blur-md p-4 text-center"
+                  className="rounded-xl sm:rounded-2xl border border-white/12 bg-black/45 backdrop-blur-md p-2.5 sm:p-4 text-center"
                 >
-                  <p className="text-[10px] uppercase tracking-wider text-zinc-400">{stat.label}</p>
-                  <p className="mt-1.5 text-xl sm:text-2xl font-bold text-white">{stat.val}</p>
-                  <p className="mt-1 text-[10px] text-violet-300">{stat.sub}</p>
+                  <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400">{stat.label}</p>
+                  <p className="mt-1 sm:mt-1.5 text-lg sm:text-2xl font-bold text-white">{stat.val}</p>
+                  <p className="mt-0.5 sm:mt-1 text-[10px] text-violet-300">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -443,14 +443,14 @@ export function WhyTrustAndQuotes() {
     <section className="py-10 sm:py-14">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Editorial Quote + Pill Author Switcher */}
-        <div className="bento-card rounded-3xl px-6 py-12 sm:px-12 text-center">
+        <div className="bento-card rounded-2xl sm:rounded-3xl px-5 py-9 sm:px-12 sm:py-12 text-center">
           <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/15 text-violet-300">
             <Quote className="h-4 w-4" />
           </div>
-          <blockquote className="mx-auto max-w-2xl text-lg sm:text-2xl font-medium tracking-tight text-white leading-snug">
+          <blockquote className="mx-auto max-w-2xl text-base sm:text-2xl font-medium tracking-tight text-white leading-snug">
             &ldquo;{activeQuote.quote}&rdquo;
           </blockquote>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             {testimonials.map((t, idx) => {
               const active = idx === quoteIdx
               return (
@@ -458,7 +458,7 @@ export function WhyTrustAndQuotes() {
                   key={t.author}
                   type="button"
                   onClick={() => setQuoteIdx(idx)}
-                  className={`rounded-full px-4 py-1.5 text-xs transition-all ${
+                  className={`max-w-full rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs transition-all ${
                     active
                       ? 'border border-violet-400/45 bg-violet-500/20 text-white'
                       : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200'

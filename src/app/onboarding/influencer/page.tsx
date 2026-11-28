@@ -181,22 +181,22 @@ export default function InfluencerOnboarding() {
   const totalSteps = 4
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent" />
+    <div className="relative min-h-[calc(100dvh-4.5rem)] flex items-center justify-center p-4 py-8 sm:py-12 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]" />
       
-      <div className="w-full max-w-2xl relative">
-        <div className="flex justify-center mb-8">
+      <div className="w-full max-w-2xl relative z-10">
+        <div className="flex justify-center mb-6 sm:mb-8">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/collabsta24.png" alt="Collabsta" className="w-10 h-10 rounded-xl" />
-            <span className="font-bold text-2xl text-white">Collabsta</span>
+            <img src="/collabsta24.png" alt="Collabsta" className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl" />
+            <span className="font-bold text-xl sm:text-2xl text-white">Collabsta</span>
           </Link>
         </div>
 
-        <div className="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+        <div className="bento-card-featured p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
           {/* Progress */}
           <div className="flex justify-center gap-2 mb-6">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className={`w-12 h-1 rounded-full transition-colors ${step >= i ? 'bg-purple-500' : 'bg-zinc-700'}`} />
+              <div key={i} className={`flex-1 max-w-12 h-1.5 rounded-full transition-colors ${step >= i ? 'bg-violet-500' : 'bg-zinc-700'}`} />
             ))}
           </div>
 
@@ -241,7 +241,7 @@ export default function InfluencerOnboarding() {
                 <Textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} placeholder="Tell brands what makes you unique, your content style, audience demographics..." rows={3} className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">Niche *</Label>
                   <Select value={form.niche} onValueChange={(v) => setForm({ ...form, niche: v })}>
@@ -257,7 +257,7 @@ export default function InfluencerOnboarding() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">City</Label>
                   <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Mumbai" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 h-11" />
@@ -314,11 +314,11 @@ export default function InfluencerOnboarding() {
             <div className="space-y-4">
               <p className="text-sm text-zinc-400">Upload up to 6 images showcasing your best work</p>
               
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {portfolioImages.map((img, i) => (
                   <div key={i} className="relative aspect-square rounded-lg overflow-hidden group">
                     <img src={img} alt={`Portfolio ${i + 1}`} className="w-full h-full object-cover" />
-                    <button onClick={() => removePortfolioImage(i)} className="absolute top-2 right-2 p-1 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button type="button" onClick={() => removePortfolioImage(i)} aria-label="Remove image" className="absolute top-2 right-2 p-1.5 bg-black/70 rounded-full opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                       <X className="h-4 w-4 text-white" />
                     </button>
                   </div>
@@ -363,7 +363,7 @@ export default function InfluencerOnboarding() {
                   <Input value={service.title} onChange={(e) => updateService(index, 'title', e.target.value)} placeholder="Service name (e.g., Instagram Reel)" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
                   <Textarea value={service.description} onChange={(e) => updateService(index, 'description', e.target.value)} placeholder="What's included in this service..." rows={2} className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
                   <Input value={service.deliverables} onChange={(e) => updateService(index, 'deliverables', e.target.value)} placeholder="Deliverables (e.g., 1 Reel + 2 Stories)" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <Input type="number" value={service.price} onChange={(e) => updateService(index, 'price', e.target.value)} placeholder="Price ₹" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
                     <Input type="number" value={service.deliveryDays} onChange={(e) => updateService(index, 'deliveryDays', e.target.value)} placeholder="Days" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
                     <Input type="number" value={service.revisions} onChange={(e) => updateService(index, 'revisions', e.target.value)} placeholder="Revisions" className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />

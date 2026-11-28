@@ -106,7 +106,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen page-ambient-bg text-zinc-100">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-12 sm:pb-16">
+      <section className="relative overflow-hidden pt-10 sm:pt-20 pb-10 sm:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hero-aurora-bg"
@@ -382,12 +382,12 @@ export default function HomePage() {
       </section>
 
       {/* 8. Oversized COLLABSTA Watermark & Contact Us Section */}
-      <section id="contact" className="relative overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-24">
+      <section id="contact" className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-2 flex justify-center overflow-hidden select-none"
         >
-          <span className="font-display watermark-fade whitespace-nowrap text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold tracking-[0.16em] leading-none">
+          <span className="font-display watermark-fade whitespace-nowrap text-[2.4rem] sm:text-[6rem] md:text-[8rem] font-bold tracking-[0.14em] sm:tracking-[0.16em] leading-none">
             COLLABSTA
           </span>
         </div>
@@ -483,7 +483,7 @@ export default function HomePage() {
                   placeholder="Name"
                   value={contactForm.name}
                   onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                  className="w-full rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
                 />
 
                 <input
@@ -493,7 +493,7 @@ export default function HomePage() {
                   placeholder="Email"
                   value={contactForm.email}
                   onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                  className="w-full rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
                 />
 
                 <textarea
@@ -503,7 +503,7 @@ export default function HomePage() {
                   placeholder="Message"
                   value={contactForm.message}
                   onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                  className="w-full resize-none rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-white/[0.06] bg-[#110f1b] px-4 py-3 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500/50 focus:outline-none"
                 />
 
                 <ShimmerButton

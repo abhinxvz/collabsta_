@@ -93,14 +93,14 @@ export default function SignupPage() {
 
   if (step === 'role') {
     return (
-      <div className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center px-4 py-12 overflow-hidden">
+      <div className="relative flex min-h-[calc(100dvh-4.5rem)] items-center justify-center px-4 py-8 sm:py-12 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]"
         />
 
         <div className="relative z-10 w-full max-w-md">
-          <div className="bento-card-featured rounded-3xl p-7 sm:p-9">
+          <div className="bento-card-featured rounded-2xl sm:rounded-3xl p-5 sm:p-9">
             <div className="flex flex-col items-center text-center mb-8">
               <div className="pill-badge mb-4">
                 <span className="violet-dot" />
@@ -173,14 +173,14 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center px-4 py-12 overflow-hidden">
+    <div className="relative flex min-h-[calc(100dvh-4.5rem)] items-center justify-center px-4 py-8 sm:py-12 overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]"
       />
 
       <div className="relative z-10 w-full max-w-md">
-        <div className="bento-card-featured rounded-3xl p-7 sm:p-9">
+        <div className="bento-card-featured rounded-2xl sm:rounded-3xl p-5 sm:p-9">
           <div className="flex flex-col items-center text-center mb-7">
             <div className="pill-badge mb-4">
               <span className="violet-dot" />

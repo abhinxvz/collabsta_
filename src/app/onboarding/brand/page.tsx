@@ -106,22 +106,22 @@ export default function BrandOnboarding() {
   const totalSteps = 3
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent" />
+    <div className="relative min-h-[calc(100dvh-4.5rem)] flex items-center justify-center p-4 py-8 sm:py-12 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]" />
       
-      <div className="w-full max-w-lg relative">
-        <div className="flex justify-center mb-8">
+      <div className="w-full max-w-lg relative z-10">
+        <div className="flex justify-center mb-6 sm:mb-8">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/collabsta24.png" alt="Collabsta" className="w-10 h-10 rounded-xl" />
-            <span className="font-bold text-2xl text-white">Collabsta</span>
+            <img src="/collabsta24.png" alt="Collabsta" className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl" />
+            <span className="font-bold text-xl sm:text-2xl text-white">Collabsta</span>
           </Link>
         </div>
 
-        <div className="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800">
+        <div className="bento-card-featured p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
           {/* Progress */}
           <div className="flex justify-center gap-2 mb-6">
             {[1, 2, 3].map(i => (
-              <div key={i} className={`w-16 h-1 rounded-full transition-colors ${step >= i ? 'bg-purple-500' : 'bg-zinc-700'}`} />
+              <div key={i} className={`flex-1 max-w-16 h-1.5 rounded-full transition-colors ${step >= i ? 'bg-violet-500' : 'bg-zinc-700'}`} />
             ))}
           </div>
 
