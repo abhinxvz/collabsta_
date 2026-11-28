@@ -79,41 +79,47 @@ export function ServiceCard({ service, creatorId, showBuyButton = true }: Servic
 
   return (
     <>
-      <Card className="bg-zinc-900/50 border-zinc-800 hover:border-purple-500/30 transition-all">
+      <Card className="bento-card rounded-2xl transition-all">
         <CardHeader className="pb-3">
-          <div className="flex justify-between items-start">
+          <div className="flex justify-between items-start gap-2">
             <h3 className="font-semibold text-lg text-white">{service.title}</h3>
-            {service.category && <Badge className="bg-purple-500/20 text-purple-300 border-0">{service.category}</Badge>}
+            {service.category && (
+              <Badge className="rounded-full bg-violet-500/15 text-violet-200 border border-violet-400/25 shrink-0">
+                {service.category}
+              </Badge>
+            )}
           </div>
         </CardHeader>
         <CardContent className="pb-3">
           <p className="text-zinc-400 text-sm line-clamp-2">{service.description}</p>
-          <div className="flex gap-4 mt-4 text-sm text-zinc-500">
-            <div className="flex items-center gap-1"><Clock className="h-4 w-4" />{service.delivery_days} days</div>
-            <div className="flex items-center gap-1"><RefreshCw className="h-4 w-4" />{service.revisions} revisions</div>
+          <div className="flex gap-4 mt-4 text-xs sm:text-sm text-zinc-400">
+            <div className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-violet-400" />{service.delivery_days} days</div>
+            <div className="flex items-center gap-1.5"><RefreshCw className="h-4 w-4 text-violet-400" />{service.revisions} revisions</div>
           </div>
         </CardContent>
-        <CardFooter className="flex justify-between items-center pt-3 border-t border-zinc-800">
-          <span className="text-2xl font-bold text-purple-400">₹{service.price.toLocaleString()}</span>
+        <CardFooter className="flex justify-between items-center pt-3 border-t border-white/8">
+          <span className="text-2xl font-bold text-violet-300">₹{service.price.toLocaleString()}</span>
           {showBuyButton && (
-            <Button onClick={handleBuy} className="bg-purple-600 hover:bg-purple-500">Buy Now</Button>
+            <Button onClick={handleBuy} className="rounded-full bg-gradient-to-b from-violet-500 to-violet-700 hover:brightness-110 text-white px-5">
+              Buy Now
+            </Button>
           )}
         </CardFooter>
       </Card>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="bg-zinc-900 border-zinc-800">
+        <DialogContent className="bg-[#0d0a18] border-violet-500/25">
           <DialogHeader>
             <DialogTitle className="text-white">Complete Your Order</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="p-4 bg-zinc-800/50 rounded-lg border border-zinc-700">
+            <div className="p-4 bg-[#12101d] rounded-xl border border-white/10">
               <h4 className="font-semibold text-white">{service.title}</h4>
-              <p className="text-sm text-zinc-500">{service.delivery_days} days delivery • {service.revisions} revisions</p>
-              <p className="text-xl font-bold text-purple-400 mt-2">₹{service.price.toLocaleString()}</p>
+              <p className="text-sm text-zinc-400">{service.delivery_days} days delivery • {service.revisions} revisions</p>
+              <p className="text-xl font-bold text-violet-300 mt-2">₹{service.price.toLocaleString()}</p>
             </div>
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mb-1.5">
                 <Label className="text-zinc-300">Requirements / Brief</Label>
                 <Button
                   type="button"
@@ -121,15 +127,15 @@ export function ServiceCard({ service, creatorId, showBuyButton = true }: Servic
                   size="sm"
                   onClick={generateRequirements}
                   disabled={aiLoading}
-                  className="text-purple-400 hover:text-purple-300 hover:bg-purple-500/10"
+                  className="text-violet-300 hover:text-violet-200 hover:bg-violet-500/15"
                 >
                   {aiLoading ? <Loader2 className="h-3 w-3 animate-spin mr-1" /> : <Sparkles className="h-3 w-3 mr-1" />}
                   AI Help
                 </Button>
               </div>
-              <Textarea value={requirements} onChange={(e) => setRequirements(e.target.value)} placeholder="Describe what you need, any specific requirements, brand guidelines, etc." rows={4} className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500" />
+              <Textarea value={requirements} onChange={(e) => setRequirements(e.target.value)} placeholder="Describe what you need, any specific requirements, brand guidelines, etc." rows={4} className="bg-[#12101d] border-white/10 text-white placeholder:text-zinc-500" />
             </div>
-            <Button onClick={handleCheckout} disabled={loading} className="w-full bg-purple-600 hover:bg-purple-500 h-11">
+            <Button onClick={handleCheckout} disabled={loading} className="w-full rounded-full bg-gradient-to-b from-violet-500 to-violet-700 hover:brightness-110 h-11">
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : `Pay ₹${service.price.toLocaleString()}`}
             </Button>
             <p className="text-xs text-zinc-500 text-center">By purchasing, you agree to our terms of service.</p>
