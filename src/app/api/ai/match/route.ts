@@ -1,17 +1,94 @@
 import { NextRequest, NextResponse } from 'next/server'
-import OpenAI from 'openai'
 import { createClient } from '@/lib/supabase/server'
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
+interface CreatorServiceSummary {
+  title: string
+  price: number
+  description: string | null
+}
+
+interface CreatorMatchItem {
+  id: string
+  score: number
+  reason: string
+}
+
+async function runCompletion(prompt: string): Promise<string> {
+  const nvidiaKey = process.env.NVIDIA_API_KEY?.trim()
+  if (nvidiaKey) {
+    const baseUrl = (
+      process.env.NVIDIA_BASE_URL?.trim() || 'https://integrate.api.nvidia.com/v1'
+    ).replace(/\/$/, '')
+    const model =
+      process.env.NVIDIA_MODEL?.trim() || 'nvidia/nemotron-3.5-lightning-30b-a3b'
+
+    const res = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${nvidiaKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.4,
+        max_tokens: 1500,
+        chat_template_kwargs: { enable_thinking: false },
+        stream: false,
+      }),
+    })
+
+    if (res.ok) {
+      const data = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>
+      }
+      const text = data.choices?.[0]?.message?.content?.trim()
+      if (text) return text
+    } else {
+      console.error('NVIDIA NIM match HTTP', res.status)
+    }
+  }
+
+  const openAiKey = process.env.OPENAI_API_KEY?.trim()
+  if (openAiKey && !openAiKey.startsWith('sk-placeholder')) {
+    const isOpenRouter = openAiKey.startsWith('sk-or-')
+    const endpoint = isOpenRouter
+      ? 'https://openrouter.ai/api/v1/chat/completions'
+      : 'https://api.openai.com/v1/chat/completions'
+    const model = isOpenRouter ? 'openai/gpt-4o-mini' : 'gpt-4o-mini'
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${openAiKey}`,
+        'Content-Type': 'application/json',
+        ...(isOpenRouter
+          ? { 'HTTP-Referer': 'https://collabsta.vercel.app', 'X-Title': 'Collabsta' }
+          : {}),
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7,
+      }),
+    })
+
+    if (res.ok) {
+      const data = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>
+      }
+      return data.choices?.[0]?.message?.content?.trim() || '[]'
+    }
+  }
+
+  throw new Error('No working AI provider key configured')
+}
 
 export async function POST(req: NextRequest) {
   try {
     const { brandDescription, targetAudience, campaignType, budget } = await req.json()
     const supabase = await createClient()
 
-    // Fetch all creators with their details
     const { data: creators } = await supabase
       .from('profiles')
       .select('*, influencer_details(*), services(*)')
@@ -21,8 +98,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ matches: [], message: 'No creators found' })
     }
 
-    // Prepare creator data for AI
-    const creatorSummaries = creators.map(c => ({
+    const creatorSummaries = creators.map((c) => ({
       id: c.id,
       name: c.name,
       username: c.username,
@@ -30,8 +106,12 @@ export async function POST(req: NextRequest) {
       niche: c.influencer_details?.[0]?.niche,
       followers: c.influencer_details?.[0]?.followers_count,
       rating: c.influencer_details?.[0]?.rating_avg,
-      services: c.services?.map((s: any) => ({ title: s.title, price: s.price, description: s.description })),
-      location: `${c.city || ''} ${c.country || ''}`.trim()
+      services: (c.services as CreatorServiceSummary[] | undefined)?.map((s) => ({
+        title: s.title,
+        price: s.price,
+        description: s.description,
+      })),
+      location: `${c.city || ''} ${c.country || ''}`.trim(),
     }))
 
     const prompt = `You are an AI matchmaker for an influencer marketing platform. 
@@ -52,50 +132,46 @@ Analyze the brand requirements and rank the top 5 most suitable creators. For ea
 
 Return ONLY a JSON array in this exact format:
 [
-  {"id": "creator-id", "score": 85, "reason": "Why they match..."},
-  ...
+  {"id": "creator-id", "score": 85, "reason": "Why they match..."}
 ]`
 
-    const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.7,
-    })
+    const responseText = await runCompletion(prompt)
 
-    const responseText = completion.choices[0].message.content || '[]'
-    
-    // Parse AI response
-    let matches = []
+    let matches: CreatorMatchItem[] = []
     try {
       const jsonMatch = responseText.match(/\[[\s\S]*\]/)
       if (jsonMatch) {
-        matches = JSON.parse(jsonMatch[0])
+        matches = JSON.parse(jsonMatch[0]) as CreatorMatchItem[]
       }
     } catch (e) {
       console.error('Failed to parse AI response:', e)
     }
 
-    // Enrich matches with full creator data
-    const enrichedMatches = matches.map((match: any) => {
-      const creator = creators.find(c => c.id === match.id)
-      return {
-        ...match,
-        creator: creator ? {
-          id: creator.id,
-          name: creator.name,
-          username: creator.username,
-          bio: creator.bio,
-          avatar_url: creator.avatar_url,
-          niche: creator.influencer_details?.[0]?.niche,
-          followers_count: creator.influencer_details?.[0]?.followers_count,
-          rating_avg: creator.influencer_details?.[0]?.rating_avg,
-        } : null
-      }
-    }).filter((m: any) => m.creator)
+    const enrichedMatches = matches
+      .map((match) => {
+        const creator = creators.find((c) => c.id === match.id)
+        return {
+          ...match,
+          creator: creator
+            ? {
+                id: creator.id,
+                name: creator.name,
+                username: creator.username,
+                bio: creator.bio,
+                avatar_url: creator.avatar_url,
+                niche: creator.influencer_details?.[0]?.niche,
+                followers_count: creator.influencer_details?.[0]?.followers_count,
+                rating_avg: creator.influencer_details?.[0]?.rating_avg,
+              }
+            : null,
+        }
+      })
+      .filter((m) => m.creator)
 
     return NextResponse.json({ matches: enrichedMatches })
-  } catch (error: any) {
-    console.error('AI Match Error:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to match creators'
+    console.error('AI Match Error:', err)
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }
