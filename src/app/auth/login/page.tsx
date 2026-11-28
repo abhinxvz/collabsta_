@@ -7,90 +7,153 @@ import { createClient } from '@/lib/supabase/client'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
+import { UserRole } from '@/types/database'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
-import { CircleNotch } from '@phosphor-icons/react'
+import { Buildings, CircleNotch, Storefront } from '@phosphor-icons/react'
 
 export default function LoginPage() {
+  const [selectedRole, setSelectedRole] = useState<UserRole>('influencer')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+    try {
+      const supabase = createClient()
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 
-    if (error) {
-      toast.error(error.message)
+      if (error) {
+        toast.error(error.message)
+        return
+      }
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .single()
+
+      const targetRole = profile?.role || selectedRole
+      toast.success('Welcome back!')
+      router.push(targetRole === 'influencer' ? '/dashboard/influencer' : '/dashboard/brand')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Unable to sign in right now'
+      toast.error(message)
+    } finally {
       setLoading(false)
-      return
     }
-
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', data.user.id)
-      .single()
-
-    toast.success('Welcome back!')
-    router.push(profile?.role === 'influencer' ? '/dashboard/influencer' : '/dashboard/brand')
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent" />
-      
-      <div className="w-full max-w-md relative">
-        {/* Logo */}
-        <div className="flex justify-center mb-8">
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/collabsta24.png" alt="Collabsta" className="w-10 h-10 rounded-xl" />
-            <span className="font-bold text-2xl text-white">Collabsta</span>
-          </Link>
-        </div>
+    <div className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center px-4 py-12 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hero-aurora-bg opacity-70"
+      />
 
-        <div className="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800">
-          <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-white mb-2">Welcome back</h1>
-            <p className="text-zinc-400">Sign in to your account</p>
+      <div className="relative z-10 w-full max-w-md">
+        <div className="bento-card-featured rounded-3xl p-7 sm:p-9">
+          <div className="flex flex-col items-center text-center mb-7">
+            <div className="pill-badge mb-4">
+              <span className="violet-dot" />
+              <span>{selectedRole === 'influencer' ? 'Creator Studio' : 'Brand Workspace'}</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Welcome back</h1>
+            <p className="mt-1.5 text-sm text-zinc-400">
+              {selectedRole === 'influencer'
+                ? 'Sign in to manage your storefront and client orders'
+                : 'Sign in to discover creators and track campaigns'}
+            </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Email</Label>
+          {/* Creator / Brand Account Mode Toggle */}
+          <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.08] bg-[#0b0816] p-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedRole('influencer')}
+              className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-all ${
+                selectedRole === 'influencer'
+                  ? 'bg-gradient-to-b from-violet-500 to-violet-700 text-white shadow-[0_0_18px_rgba(124,58,237,0.45)]'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Storefront className="h-4 w-4" weight="duotone" />
+              Creator
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedRole('brand')}
+              className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-all ${
+                selectedRole === 'brand'
+                  ? 'bg-gradient-to-b from-violet-500 to-violet-700 text-white shadow-[0_0_18px_rgba(124,58,237,0.45)]'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Buildings className="h-4 w-4" weight="duotone" />
+              Brand
+            </button>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="login-email" className="text-xs font-medium text-zinc-300">
+                Email
+              </Label>
               <Input
+                id="login-email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 focus:ring-purple-500/20 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500 focus:ring-violet-500/20"
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Password</Label>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="login-password" className="text-xs font-medium text-zinc-300">
+                Password
+              </Label>
               <Input
+                id="login-password"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 focus:ring-purple-500/20 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500 focus:ring-violet-500/20"
                 required
               />
             </div>
-                                    <ShimmerButton type="submit" disabled={loading} showArrow={false} className="w-full justify-center text-center">
-              {loading ? <CircleNotch className="h-4 w-4 animate-spin" weight="bold" /> : 'Sign In'}
-            </ShimmerButton>
+
+            <div className="pt-2">
+              <ShimmerButton
+                type="submit"
+                disabled={loading}
+                showArrow={false}
+                className="w-full [&>span]:w-full [&>span]:py-3"
+              >
+                {loading ? (
+                  <CircleNotch className="h-4 w-4 animate-spin" weight="bold" />
+                ) : selectedRole === 'influencer' ? (
+                  'Sign In as Creator'
+                ) : (
+                  'Sign In as Brand'
+                )}
+              </ShimmerButton>
+            </div>
           </form>
 
-          <p className="text-center text-sm text-zinc-500 mt-6">
-            Don't have an account?{' '}
-            <Link href="/auth/signup" className="text-purple-400 hover:text-purple-300">
-              Sign up
+          <p className="mt-6 text-center text-sm text-zinc-400">
+            Don&apos;t have an account?{' '}
+            <Link
+              href={`/auth/signup?role=${selectedRole}`}
+              className="font-medium text-violet-400 hover:text-violet-300"
+            >
+              Sign up as {selectedRole === 'influencer' ? 'Creator' : 'Brand'}
             </Link>
           </p>
         </div>

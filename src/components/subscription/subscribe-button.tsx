@@ -6,9 +6,23 @@ import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
 
+interface RazorpayHandlerResponse {
+  razorpay_payment_id: string
+  razorpay_order_id: string
+  razorpay_signature: string
+}
+
+interface RazorpayInstance {
+  open: () => void
+}
+
+interface RazorpayConstructor {
+  new (options: Record<string, unknown>): RazorpayInstance
+}
+
 declare global {
   interface Window {
-    Razorpay: any
+    Razorpay: RazorpayConstructor
   }
 }
 
@@ -17,27 +31,34 @@ interface SubscribeButtonProps {
   planName: string
   price: number
   className?: string
+  variant?: 'primary' | 'secondary'
 }
 
-export function SubscribeButton({ planType, planName, price, className }: SubscribeButtonProps) {
+export function SubscribeButton({
+  planType,
+  planName,
+  price,
+  className,
+  variant = 'primary',
+}: SubscribeButtonProps) {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
 
   const handleSubscribe = async () => {
     setLoading(true)
 
     try {
-      // Check if user is logged in
-      const { data: { user } } = await supabase.auth.getUser()
-      
+      const supabase = createClient()
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
       if (!user) {
         toast.error('Please login to subscribe')
         router.push('/auth/login')
         return
       }
 
-      // For free plan
       if (price === 0) {
         const response = await fetch('/api/subscription/create', {
           method: 'POST',
@@ -56,7 +77,6 @@ export function SubscribeButton({ planType, planName, price, className }: Subscr
         return
       }
 
-      // For paid plans, create Razorpay order
       const response = await fetch('/api/subscription/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -69,7 +89,6 @@ export function SubscribeButton({ planType, planName, price, className }: Subscr
         throw new Error(data.error || 'Failed to create order')
       }
 
-      // Load Razorpay script
       const script = document.createElement('script')
       script.src = 'https://checkout.razorpay.com/v1/checkout.js'
       script.async = true
@@ -83,15 +102,14 @@ export function SubscribeButton({ planType, planName, price, className }: Subscr
           name: 'Collabsta',
           description: `${planName} Subscription`,
           order_id: data.orderId,
-          handler: async function (response: any) {
-            // Verify payment
+          handler: async function (res: RazorpayHandlerResponse) {
             const verifyResponse = await fetch('/api/subscription/verify', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_signature: response.razorpay_signature,
+                razorpay_payment_id: res.razorpay_payment_id,
+                razorpay_order_id: res.razorpay_order_id,
+                razorpay_signature: res.razorpay_signature,
                 planType,
               }),
             })
@@ -109,16 +127,17 @@ export function SubscribeButton({ planType, planName, price, className }: Subscr
             email: user.email,
           },
           theme: {
-            color: '#a855f7',
+            color: '#7c3aed',
           },
         }
 
         const razorpay = new window.Razorpay(options)
         razorpay.open()
       }
-    } catch (error: any) {
-      console.error('Subscription error:', error)
-      toast.error(error.message || 'Failed to process subscription')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to process subscription'
+      console.error('Subscription error:', err)
+      toast.error(message)
     } finally {
       setLoading(false)
     }
@@ -129,6 +148,7 @@ export function SubscribeButton({ planType, planName, price, className }: Subscr
       onClick={handleSubscribe}
       disabled={loading}
       className={className}
+      variant={variant}
       showArrow={false}
     >
       {loading ? 'Processing...' : 'Get Started'}

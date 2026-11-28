@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
 import { UserRole } from '@/types/database'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
-import { CircleNotch, Sparkle, Buildings, ArrowLeft } from '@phosphor-icons/react'
+import { CircleNotch, Storefront, Buildings, ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 
 export default function SignupPage() {
   const [step, setStep] = useState<'role' | 'details'>('role')
@@ -20,7 +20,16 @@ export default function SignupPage() {
   const [username, setUsername] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const paramRole = new URLSearchParams(window.location.search).get('role')
+      if (paramRole === 'influencer' || paramRole === 'brand') {
+        setRole(paramRole)
+        setStep('details')
+      }
+    }
+  }, [])
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -28,7 +37,8 @@ export default function SignupPage() {
     setLoading(true)
 
     try {
-      // Check username availability
+      const supabase = createClient()
+
       const { data: existing } = await supabase
         .from('profiles')
         .select('username')
@@ -40,17 +50,15 @@ export default function SignupPage() {
         return
       }
 
-      // Sign up user
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          data: { role, name, username: username.toLowerCase() }
-        }
+          data: { role, name, username: username.toLowerCase() },
+        },
       })
 
       if (error) {
-        console.error('Auth signup error:', error)
         toast.error(error.message)
         return
       }
@@ -60,9 +68,6 @@ export default function SignupPage() {
         return
       }
 
-      console.log('User created:', data.user.id)
-
-      // Create profile using database function (bypasses RLS)
       const { error: profileError } = await supabase.rpc('create_profile_for_user', {
         user_id: data.user.id,
         user_role: role,
@@ -70,21 +75,17 @@ export default function SignupPage() {
         user_name: name,
       })
 
-      console.log('Profile creation result:', { profileError })
-
       if (profileError && profileError.message) {
-        console.error('Profile creation error:', profileError)
         toast.error(`Profile error: ${profileError.message}`)
         return
       }
 
-      console.log('Profile created successfully')
-
       toast.success('Account created!')
       router.push(role === 'influencer' ? '/onboarding/influencer' : '/onboarding/brand')
-    } catch (error: any) {
-      console.error('Signup error:', error)
-      toast.error(error.message || 'Something went wrong')
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Something went wrong'
+      console.error('Signup error:', err)
+      toast.error(message)
     } finally {
       setLoading(false)
     }
@@ -92,58 +93,78 @@ export default function SignupPage() {
 
   if (step === 'role') {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent" />
-        
-        <div className="w-full max-w-md relative">
-          <div className="flex justify-center mb-8">
-            <Link href="/" className="flex items-center gap-2">
-              <img src="/collabsta24.png" alt="Collabsta" className="w-10 h-10 rounded-xl" />
-              <span className="font-bold text-2xl text-white">Collabsta</span>
-            </Link>
-          </div>
+      <div className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center px-4 py-12 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]"
+        />
 
-          <div className="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800">
-            <div className="text-center mb-8">
-              <h1 className="text-2xl font-bold text-white mb-2">Join Collabsta</h1>
-              <p className="text-zinc-400">Choose how you want to use the platform</p>
+        <div className="relative z-10 w-full max-w-md">
+          <div className="bento-card-featured rounded-3xl p-7 sm:p-9">
+            <div className="flex flex-col items-center text-center mb-8">
+              <div className="pill-badge mb-4">
+                <span className="violet-dot" />
+                <span>Join Collabsta</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Choose your workspace</h1>
+              <p className="mt-1.5 text-sm text-zinc-400">Select how you want to collaborate on Collabsta</p>
             </div>
 
-            <div className="space-y-4">
-                            <button
-                onClick={() => { setRole('influencer'); setStep('details') }}
-                className="w-full p-5 rounded-xl bg-zinc-800/50 border border-zinc-700 hover:border-purple-500 hover:bg-purple-500/10 transition-all text-left group"
+            <div className="space-y-3.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setRole('influencer')
+                  setStep('details')
+                }}
+                className="group w-full rounded-2xl border border-white/10 bg-[#12101d] p-5 text-left hover:border-violet-400/50 hover:bg-violet-500/10 transition-all"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
-                    <Sparkle className="h-6 w-6 text-purple-400" weight="duotone" />
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/15 group-hover:bg-violet-500/25 transition-colors">
+                      <Storefront className="h-6 w-6 text-violet-300" weight="duotone" />
+                    </div>
+                    <div>
+                      <h2 className="font-semibold text-white">I&apos;m a Creator</h2>
+                      <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+                        Offer services, showcase portfolio, get paid
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-white">I'm a Creator</h3>
-                    <p className="text-zinc-500 text-sm">Offer services, showcase portfolio, get paid</p>
-                  </div>
+                  <ArrowRight className="h-4 w-4 text-zinc-500 group-hover:text-violet-300 shrink-0" />
                 </div>
               </button>
 
               <button
-                onClick={() => { setRole('brand'); setStep('details') }}
-                className="w-full p-5 rounded-xl bg-zinc-800/50 border border-zinc-700 hover:border-purple-500 hover:bg-purple-500/10 transition-all text-left group"
+                type="button"
+                onClick={() => {
+                  setRole('brand')
+                  setStep('details')
+                }}
+                className="group w-full rounded-2xl border border-white/10 bg-[#12101d] p-5 text-left hover:border-violet-400/50 hover:bg-violet-500/10 transition-all"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/30 transition-colors">
-                    <Buildings className="h-6 w-6 text-purple-400" weight="duotone" />
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/15 group-hover:bg-violet-500/25 transition-colors">
+                      <Buildings className="h-6 w-6 text-violet-300" weight="duotone" />
+                    </div>
+                    <div>
+                      <h2 className="font-semibold text-white">I&apos;m a Brand</h2>
+                      <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+                        Find creators, book services, scale campaigns
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-white">I'm a Brand</h3>
-                    <p className="text-zinc-500 text-sm">Find creators, book services, grow your brand</p>
-                  </div>
+                  <ArrowRight className="h-4 w-4 text-zinc-500 group-hover:text-violet-300 shrink-0" />
                 </div>
               </button>
             </div>
 
-            <p className="text-center text-sm text-zinc-500 mt-6">
+            <p className="mt-6 text-center text-sm text-zinc-400">
               Already have an account?{' '}
-              <Link href="/auth/login" className="text-purple-400 hover:text-purple-300">Sign in</Link>
+              <Link href="/auth/login" className="font-medium text-violet-400 hover:text-violet-300">
+                Sign in
+              </Link>
             </p>
           </div>
         </div>
@@ -152,78 +173,102 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-transparent to-transparent" />
-      
-      <div className="w-full max-w-md relative">
-        <div className="flex justify-center mb-8">
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/collabsta24.png" alt="Collabsta" className="w-10 h-10 rounded-xl" />
-            <span className="font-bold text-2xl text-white">Collabsta</span>
-          </Link>
-        </div>
+    <div className="relative flex min-h-[calc(100vh-4.5rem)] items-center justify-center px-4 py-12 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.18)_0%,transparent_65%)]"
+      />
 
-        <div className="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800">
-          <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-white mb-2">Create your account</h1>
-            <p className="text-zinc-400">
+      <div className="relative z-10 w-full max-w-md">
+        <div className="bento-card-featured rounded-3xl p-7 sm:p-9">
+          <div className="flex flex-col items-center text-center mb-7">
+            <div className="pill-badge mb-4">
+              <span className="violet-dot" />
+              <span>{role === 'influencer' ? 'Creator Account' : 'Brand Account'}</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Create your account</h1>
+            <p className="mt-1.5 text-sm text-zinc-400">
               Signing up as {role === 'influencer' ? 'a Creator' : 'a Brand'}
             </p>
           </div>
 
           <form onSubmit={handleSignup} className="space-y-4">
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Full Name</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="signup-name" className="text-xs font-medium text-zinc-300">
+                Full Name
+              </Label>
               <Input
+                id="signup-name"
                 placeholder="John Doe"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500"
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Username</Label>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="signup-username" className="text-xs font-medium text-zinc-300">
+                Username
+              </Label>
               <Input
+                id="signup-username"
                 placeholder="johndoe"
                 value={username}
                 onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500"
                 required
               />
-              <p className="text-xs text-zinc-500">collabsta.bio/{username || 'username'}</p>
+              <p className="text-xs text-violet-300/80">collabsta.bio/{username || 'username'}</p>
             </div>
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Email</Label>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="signup-email" className="text-xs font-medium text-zinc-300">
+                Email
+              </Label>
               <Input
+                id="signup-email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500"
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label className="text-zinc-300">Password</Label>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="signup-password" className="text-xs font-medium text-zinc-300">
+                Password
+              </Label>
               <Input
+                id="signup-password"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-zinc-800/50 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-purple-500 h-11"
+                className="h-11 rounded-xl border-white/10 bg-[#12101d] text-white placeholder:text-zinc-500 focus:border-violet-500"
                 minLength={6}
                 required
               />
             </div>
-                                    <ShimmerButton type="submit" disabled={loading} showArrow={false} className="w-full justify-center">
-              {loading ? <CircleNotch className="h-4 w-4 animate-spin" weight="bold" /> : 'Create Account'}
-            </ShimmerButton>
+
+            <div className="pt-2">
+              <ShimmerButton
+                type="submit"
+                disabled={loading}
+                showArrow={false}
+                className="w-full [&>span]:w-full [&>span]:py-3"
+              >
+                {loading ? <CircleNotch className="h-4 w-4 animate-spin" weight="bold" /> : 'Create Account'}
+              </ShimmerButton>
+            </div>
           </form>
 
           <button
+            type="button"
             onClick={() => setStep('role')}
-            className="w-full flex items-center justify-center gap-2 text-sm text-zinc-500 mt-4 hover:text-zinc-300"
+            className="mt-5 flex w-full items-center justify-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" weight="bold" /> Choose different role
           </button>
