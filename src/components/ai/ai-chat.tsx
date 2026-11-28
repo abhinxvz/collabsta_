@@ -99,7 +99,7 @@ export function AIChat({ userRole }: AIChatProps) {
     <>
       {/* Greeting Bubble inspired by reference floating corner concierge */}
       {!isOpen && showGreeting && (
-        <div className="fixed bottom-24 right-5 z-50 max-w-[260px] animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-5 z-50 max-w-[235px] sm:max-w-[260px] animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="relative rounded-2xl border border-violet-400/25 bg-[#0e0b18]/95 backdrop-blur-xl px-4 py-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.75)]">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-7 w-7 items-center justify-center rounded-full border border-violet-400/40 bg-[#090810] shadow-md overflow-hidden">
               <img src="/collabsta24.png" alt="Collabsta" className="h-5 w-5 rounded-full object-cover" />
@@ -111,7 +111,7 @@ export function AIChat({ userRole }: AIChatProps) {
                 setShowGreeting(false)
               }}
               aria-label="Dismiss greeting"
-              className="absolute right-2.5 top-2 text-zinc-500 hover:text-white transition-colors"
+              className="absolute right-2 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-zinc-500 hover:text-white transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -121,7 +121,7 @@ export function AIChat({ userRole }: AIChatProps) {
                 setShowGreeting(false)
                 setIsOpen(true)
               }}
-              className="mt-1.5 text-left text-xs leading-relaxed text-zinc-200 hover:text-white transition-colors"
+              className="mt-1.5 pr-3 text-left text-xs leading-relaxed text-zinc-200 hover:text-white transition-colors"
             >
               Hi! Need help with creator collabs or Nemotron AI matching?
             </button>
@@ -137,16 +137,16 @@ export function AIChat({ userRole }: AIChatProps) {
           setIsOpen(true)
         }}
         aria-label="Open Collabsta Nemotron AI Chat"
-        className={`fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#9333ea] to-[#6d28d9] text-white shadow-[0_0_28px_rgba(147,51,234,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] hover:scale-105 transition-all ${
+        className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#9333ea] to-[#6d28d9] text-white shadow-[0_0_28px_rgba(147,51,234,0.6),inset_0_1px_0_rgba(255,255,255,0.3)] hover:scale-105 active:scale-95 transition-all ${
           isOpen ? 'hidden' : ''
         }`}
       >
-        <MessageSquare className="h-6 w-6" />
+        <MessageSquare className="h-5 w-5 sm:h-6 sm:w-6" />
       </button>
 
       {/* Nemotron Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[82vh] rounded-3xl border border-violet-500/25 bg-[#0a0814]/95 backdrop-blur-xl flex flex-col overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_30px_rgba(124,58,237,0.2)]">
+        <Card className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 w-auto sm:w-[390px] h-[min(520px,calc(100dvh-5.5rem))] rounded-3xl border border-violet-500/25 bg-[#0a0814]/95 backdrop-blur-xl flex flex-col overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_30px_rgba(124,58,237,0.2)]">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/[0.08] bg-[#110c22]/80">
             <div className="flex items-center gap-2.5">
@@ -249,7 +249,7 @@ export function AIChat({ userRole }: AIChatProps) {
                   }
                 }}
                 placeholder="Ask Collabsta Nemotron AI..."
-                className="h-10 rounded-xl bg-[#12101d] border-white/10 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500"
+                className="h-10 rounded-xl bg-[#12101d] border-white/10 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-violet-500"
               />
               <Button
                 type="button"

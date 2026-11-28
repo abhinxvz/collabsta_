@@ -170,7 +170,7 @@ export const MobileNavMenu = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           className={cn(
-            "absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 flex flex-col items-start justify-start gap-2 rounded-2xl bg-[#0b0816]/98 backdrop-blur-xl px-4 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-white/10",
+            "absolute inset-x-3 top-[calc(100%+0.5rem)] z-50 flex max-h-[calc(100dvh-5rem)] overflow-y-auto flex-col items-start justify-start gap-2 rounded-2xl bg-[#0b0816]/98 backdrop-blur-xl px-4 py-4 shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-white/10",
             className,
           )}
           onKeyDown={(e) => {
@@ -196,7 +196,7 @@ export const MobileNavToggle = ({
       type="button"
       onClick={onClick}
       aria-label={isOpen ? "Close menu" : "Open menu"}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/10 transition-colors"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/10 transition-colors"
     >
       {isOpen ? (
         <IconX className="h-4 w-4" />

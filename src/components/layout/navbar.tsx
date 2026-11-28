@@ -148,7 +148,7 @@ export function NavbarComponent() {
                 key={idx}
                 href={item.link}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white transition-colors"
+                className="flex min-h-[44px] w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white transition-colors"
               >
                 {item.name}
               </Link>
@@ -158,10 +158,22 @@ export function NavbarComponent() {
           <div className="mt-2 flex w-full flex-col gap-2 border-t border-white/10 pt-3">
             {user ? (
               <>
+                <div className="flex items-center gap-2.5 px-3 py-1.5">
+                  <Avatar className="h-7 w-7 border border-violet-400/40">
+                    <AvatarImage src={user.avatar_url || ''} alt={user.name} />
+                    <AvatarFallback className="bg-violet-500/25 text-violet-200 text-xs">
+                      {user.name?.charAt(0).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-white truncate">{user.name}</p>
+                    <p className="text-[11px] text-zinc-400 truncate">@{user.username}</p>
+                  </div>
+                </div>
                 <Link
                   href={`/dashboard/${user.role}`}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
+                  className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
                 >
                   <SquaresFour className="h-4 w-4 text-violet-400" weight="duotone" />
                   Dashboard
@@ -170,33 +182,34 @@ export function NavbarComponent() {
                   <Link
                     href={`/${user.username}`}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
+                    className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.05]"
                   >
                     <User className="h-4 w-4 text-violet-400" weight="duotone" />
                     My Storefront
                   </Link>
                 )}
                 <button
+                  type="button"
                   onClick={handleSignOut}
-                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-400 hover:bg-red-500/10"
+                  className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-400 hover:bg-red-500/10"
                 >
                   <SignOut className="h-4 w-4" weight="duotone" />
                   Sign out
                 </button>
               </>
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <Link
                   href="/auth/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full rounded-full border border-white/10 bg-white/[0.04] py-2.5 text-center text-sm font-medium text-zinc-200 hover:text-white"
+                  className="flex min-h-[44px] items-center justify-center rounded-full border border-white/10 bg-white/[0.04] py-2.5 text-center text-sm font-medium text-zinc-200 hover:text-white"
                 >
                   Login
                 </Link>
                 <Link
                   href="/auth/signup"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full rounded-full bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] py-2.5 text-center text-sm font-semibold text-white"
+                  className="flex min-h-[44px] items-center justify-center rounded-full bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started
                 </Link>

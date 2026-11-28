@@ -99,6 +99,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -106,6 +107,12 @@
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     background-color: #06050b;
     overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   h1, h2 {

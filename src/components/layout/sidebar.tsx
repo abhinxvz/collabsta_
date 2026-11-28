@@ -41,7 +41,7 @@ export function Sidebar({ role }: SidebarProps) {
   return (
     <>
       {/* Mobile / Tablet horizontal navigation strip */}
-      <div className="lg:hidden w-full border-b border-violet-500/15 bg-[#080610]/90 backdrop-blur-md px-4 py-3">
+      <div className="lg:hidden sticky top-[61px] z-30 w-full border-b border-violet-500/15 bg-[#080610]/92 backdrop-blur-md px-3 py-2.5">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
           {links.map((link) => {
             const Icon = link.icon
@@ -51,7 +51,7 @@ export function Sidebar({ role }: SidebarProps) {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all',
+                  'inline-flex min-h-[38px] shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all',
                   isActive
                     ? 'bg-violet-600/25 text-violet-200 border border-violet-400/35 shadow-[0_0_14px_rgba(139,92,246,0.22)]'
                     : 'bg-white/[0.03] text-zinc-400 border border-white/8 hover:text-white'

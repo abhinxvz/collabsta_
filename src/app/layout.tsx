@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Geist_Mono, Plus_Jakarta_Sans, Unbounded } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/layout/navbar'
@@ -35,6 +35,13 @@ export const metadata: Metadata = {
   icons: {
     icon: '/collabsta24.png',
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#06050b',
 }
 
 export default function RootLayout({
